@@ -14,7 +14,7 @@ Este repositório é um laboratório de estudo: mini projetos, cursos e tutoriai
 1.  Faça o **Fork** do repositório para sua conta pessoal.
 2.  Crie uma branch específica para sua modificação: `git checkout -b feature/nome-da-melhoria`.
 3.  Realize seus commits seguindo o padrão **Conventional Commits** (ex: `feat:`, `fix:`, `docs:`).
-4.  Antes de abrir o PR, rode a suíte de testes e o portão de qualidade do projeto que você alterou, descritos na seção "Qualidade e testes" do README dele (por exemplo, [Validador de CPF → Qualidade e testes](mini_projetos/validador_de_cpf/README.md#qualidade-e-testes)). O mesmo roda automaticamente no CI a cada PR.
+4.  Antes de abrir o PR, rode a suíte de testes e o portão de qualidade do projeto que você alterou, descritos na seção "Qualidade e testes" do README dele (por exemplo, [Validador de CPF → Qualidade e testes](mini_projetos/validador_de_cpf/README.md#qualidade-e-testes)). O mesmo roda automaticamente no CI a cada PR. Para que ele rode também antes de cada commit, ative uma vez o hook versionado com `git config core.hooksPath .githooks`: ele confere os mini projetos que o commit altera e a impessoalidade do repositório, e para o commit na primeira falha.
 5.  Envie suas alterações para o seu fork: `git push origin feature/nome-da-melhoria`.
 6.  Abra um **Pull Request** detalhando o que foi alterado e o impacto pedagógico da mudança.
 
