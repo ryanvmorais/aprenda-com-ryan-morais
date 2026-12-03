@@ -563,6 +563,6 @@ emojis contando duas). Ver `tests/test_main.py` e a seção "Testes" do `require
   `sotaque-haver-abreviar-briga` (4 de 4), as duas dos exemplos do design, mostra os exemplos
   comentados e sai. No pedido da senha, o cursor fica parado pelo tempo da digitação, sem nada na
   tela, como no terminal com o `getpass`. A última tela, a que fica parada para quem pede
-  movimento reduzido, é a dos exemplos. viewBox de 682 × 660, num ciclo de 16 s.
+  movimento reduzido, é a dos exemplos. viewBox de 682 × 660, num ciclo de 21 s.
 - **Dica de estudo do README:** `Flamengo@2026` tira 4 nas regras (13 caracteres, 85,2 bits), o
   exemplo de um limite que um estimador com dicionários e datas pega.

@@ -446,10 +446,11 @@ aparece. Ver `tests/test_main.py` e a seção "Testes" do `requirements.md`.
   `tests/test_readme_en.py` e 2 em `tests/test_impessoalidade.py` (etapa 3). Ruff, black e mypy
   strict verdes.
 - **Animação do README:** a sessão valida o exemplo da Receita com pontuação, recusa o mesmo
-  número sem pontuação e com o último dígito trocado, gera um CPF com o sorteio de semente fixa,
-  mostra a conta do exemplo no modo didático e sai. A última tela, a que fica parada para quem
-  pede movimento reduzido, é a da conta. O modo didático ocupa 25 linhas, então o quadro fica
-  mais alto que o das outras animações (viewBox de 682 × 733), num ciclo de 18 s.
+  número sem pontuação e com o último dígito trocado, mostra a conta do exemplo no modo didático e
+  sai. O "gerar CPF" não entra, para o ciclo caber no tempo de leitura de cada saída. A última
+  tela, a que fica parada para quem pede movimento reduzido, é a da conta. O modo didático ocupa
+  25 linhas, então o quadro fica mais alto que o das outras animações (viewBox de 682 × 733), num
+  ciclo de 20 s.
 - **Largura:** a linha mais longa do programa é a da sequência repetida, com 54 colunas. O teste
   mede a largura com os emojis contando duas colunas.
 - **Modo didático com o 1º dígito errado:** a conta do 2º dígito usa o 1º dígito calculado, e não

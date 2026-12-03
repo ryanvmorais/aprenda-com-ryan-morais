@@ -1,4 +1,4 @@
-![Password Generator in Python: animation of a session that generates a strong password with its entropy, rejects a length out of range and builds a custom password without symbols and without the look-alike characters, draws a 5-word passphrase and shows random repeating the same password with the same seed, until it quits](assets/gerador-de-senhas-python-terminal-sessao.svg)
+![Password Generator in Python: animation of a session that generates a strong password with its entropy, rejects a length out of range and builds a custom password without symbols and without the look-alike characters and shows random repeating the same password with the same seed, until it quits](assets/gerador-de-senhas-python-terminal-sessao.svg)
 
 # 🔐 Password Generator in Python | Programming Logic Exercise
 

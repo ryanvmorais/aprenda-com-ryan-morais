@@ -1,4 +1,4 @@
-![Hangman in Python: animation of a match with the word "maçã" (apple), in which the letter A reveals the A and the Ã, a two-letter input is rejected, the letter C reveals the Ç and the win comes with two mistakes, up to the session score](assets/jogo-da-forca-python-terminal-sessao.svg)
+![Hangman in Python: animation of a match with the word "maçã" (apple), in which the letter A reveals the A and the Ã, a two-letter input is rejected, the letter C reveals the Ç and the win comes with one mistake, up to the session score](assets/jogo-da-forca-python-terminal-sessao.svg)
 
 # 🪢 Hangman in Python | Programming Logic Exercise
 
