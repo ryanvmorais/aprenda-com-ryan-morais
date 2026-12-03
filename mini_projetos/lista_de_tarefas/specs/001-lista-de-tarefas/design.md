@@ -491,8 +491,9 @@ com um leitor que lança `KeyboardInterrupt` ou `EOFError`, e conferem que o arq
   `tests/test_readme_en.py` e 2 em `tests/test_impessoalidade.py` (etapa 3). Ruff, black e mypy
   strict verdes.
 - **Animação do README:** a sessão abre uma lista com duas tarefas de dias anteriores, adiciona
-  uma, tem um número recusado, conclui uma, remove outra com `s` e sai. A linha mais longa tem
-  48 colunas, então o terminal fica nas 52 de sempre (viewBox de 682 px), num ciclo de 16 s.
+  uma, tem um número recusado, conclui uma e sai. A remoção não entra, para o ciclo caber no tempo
+  de leitura de cada saída. A linha mais longa tem 48 colunas, então o terminal fica nas 52 de
+  sempre (viewBox de 682 px), num ciclo de 18 s.
 - **Conferido à mão:** uma sessão com a entrada roteirizada por stdin e a saída redirecionada
   para arquivo, não num terminal interativo, adicionando três tarefas, concluindo duas,
   reabrindo uma, editando uma e removendo uma depois de um `n`. O `tarefas.json` ficou com as

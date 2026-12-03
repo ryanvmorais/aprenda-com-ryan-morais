@@ -536,9 +536,9 @@ nenhuma chamada a `open`, `write_text` ou `write_bytes` aparece e que `sys.argv`
   dizia "quase sempre uma" para 16 caracteres e foi corrigido para "cerca de 4 em cada 5". A
   perda de entropia da decisão 3 do `requirements.md` confere: no pior caso, 1,26 bit com 8
   caracteres e 0,37 bit com 16.
-- **Animação do README:** a sessão gera a senha forte, recusa o tamanho 7 na personalizada e
-  gera uma de 12 caracteres sem símbolos e sem os parecidos, uma frase-senha de 5 palavras, a
-  demonstração do `random` e sai. A última tela, a que fica parada para quem pede movimento
-  reduzido, é a da demonstração. O sorteio da sessão usa a semente 11, e não a
-  `SEMENTE_DEMONSTRACAO`, porque com a mesma semente a senha forte sairia igual às duas do
-  `random`. viewBox de 682 × 635, num ciclo de 19 s.
+- **Animação do README:** a sessão gera a senha forte, recusa o tamanho 7 na personalizada e gera
+  uma de 12 caracteres sem símbolos e sem os parecidos, a demonstração do `random` e sai. A
+  frase-senha não entra, para o ciclo caber no tempo de leitura de cada saída. A última tela, a
+  que fica parada para quem pede movimento reduzido, é a da demonstração. O sorteio da sessão usa
+  a semente 11, e não a `SEMENTE_DEMONSTRACAO`, porque com a mesma semente a senha forte sairia
+  igual às duas do `random`. viewBox de 682 × 635, num ciclo de 24 s.

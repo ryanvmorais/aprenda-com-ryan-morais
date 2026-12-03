@@ -382,12 +382,12 @@ lança `KeyboardInterrupt` ou `EOFError` (RNF-04). Ver `tests/test_main.py` e a 
   redirecionada para arquivo, não num terminal interativo: os acentos e os emojis saem sem
   `UnicodeEncodeError`, e a limpeza de tela a cada jogada aparece no arquivo como o caractere que
   o `cls` emite (`^L`).
-- **Animação do README:** gravada rodando o `main()` de verdade, com o sorteio fixo em
-  ("frutas", "maçã") e o roteiro de entradas `e` (erro), `a` (revela o A e o Ã), `ab` (recusada
-  sem contar erro), `c` (revela o Ç), `r` (erro), `M` (maiúscula, fecha a palavra com 2 erros) e
-  `n`, até o placar da sessão. A linha mais longa é a da vitória ("🎉 Você descobriu a palavra:
-  MAÇÃ! Erros cometidos: 2."), com 54 colunas: a animação usa 54, como a do
-  `adivinhe_o_numero`. São 16 quadros em 12,4 s.
+- **Animação do README:** gravada rodando o `main()` de verdade, com o sorteio fixo em ("frutas",
+  "maçã") e o roteiro de entradas `e` (erro), `a` (revela o A e o Ã), `ab` (recusada sem contar
+  erro), `c` (revela o Ç), `M` (maiúscula, fecha a palavra com 1 erro) e `n`, até o placar da
+  sessão. A partida tem um erro só, para o ciclo caber no tempo de leitura de cada saída. A linha
+  mais longa é a da vitória ("🎉 Você descobriu a palavra: MAÇÃ! Erros cometidos: 1."), com 54
+  colunas: a animação usa 54, como a do `adivinhe_o_numero`. São 14 quadros em 22,5 s.
 - **README:** nas seções do `adivinhe_o_numero`, o Guia de Implementação fecha com uma dica de
   estratégia (começar pelas vogais). As atividades para praticar partem de decisões deste
   projeto: a dica que custa um erro, o menu de temas (a partida começa direto, sem menu, ver as
