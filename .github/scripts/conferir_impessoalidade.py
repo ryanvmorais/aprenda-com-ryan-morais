@@ -10,7 +10,8 @@ projetos, cursos, tutoriais e arquivos da raiz):
 2. As instruções para o Claude (`CLAUDE.md` e `.claude/`) e as specs (`specs/`),
    em qualquer pasta, não apontam para skills pessoais, que quem clona não tem.
 3. Nenhum arquivo aponta para o que só existe na máquina de quem mantém (pastas
-   e configuração pessoal) nem para um link de sessão do Claude.
+   e configuração pessoal), para um link de sessão do Claude nem para uma nota
+   da memória do Claude.
 
 Roda só com a biblioteca padrão, sem ambiente virtual: `python3
 .github/scripts/conferir_impessoalidade.py`, de qualquer pasta do repositório. A
@@ -49,12 +50,15 @@ _SKILL_PESSOAL = re.compile(
     r"|enxugar-memoria)\b"
 )
 
-# Caminhos que só existem na máquina de quem mantém e o link de uma página publicada
-# numa sessão do Claude: quem clonou não tem nenhum dos dois.
+# Caminhos que só existem na máquina de quem mantém (Windows e Linux), o link de uma
+# página publicada numa sessão do Claude e o link para uma nota da memória do Claude
+# (`[[nome-da-nota]]`, `memory/<nome>`): quem clonou não tem nenhum deles. A nota da
+# memória exige hífen no nome, para não casar o `[[entry]]` de um TOML.
 _SO_NA_MAQUINA = re.compile(
     r"CLAUDE\.md global|regra global|~[/\\]\.claude\b"
-    r"|[A-Za-z]:[/\\]+Users[/\\]+ryanv\b|orientacoes-pessoais"
-    r"|claude\.ai/(code/)?artifacts?/",
+    r"|[A-Za-z]:[/\\]+Users[/\\]+ryanv\b|/home/ryan|orientacoes-pessoais"
+    r"|claude\.ai/(code/)?artifacts?/"
+    r"|\[\[[a-z0-9]+(?:-[a-z0-9]+)+\]\]|\bmemory/[\w-]+",
     re.IGNORECASE,
 )
 
@@ -199,7 +203,7 @@ def skills_pessoais_nas_instrucoes(raiz: Path, arquivos: list[str]) -> list[str]
 
 
 def caminhos_da_maquina(raiz: Path, arquivos: list[str]) -> list[str]:
-    """Acha caminhos da máquina de quem mantém e links de sessão do Claude.
+    """Acha caminhos da máquina, links de sessão e notas da memória do Claude.
 
     Args:
         raiz (Path): raiz do repositório.
