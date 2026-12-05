@@ -127,7 +127,7 @@ do jogo (até ~28 vezes por segundo na dificuldade 5, `35ms` de timeout).
 Recriar uma lista/dict fixo a essa frequência é trabalho redundante sem
 motivo; como constante de módulo o valor também fica visível/documentável
 fora da função que o usa (o mesmo raciocínio do
-`REGRAS_VITORIA` no `pedra-papel-tesoura`, aqui ainda mais justificado
+`REGRAS_VITORIA` no `pedra_papel_tesoura`, aqui ainda mais justificado
 pela frequência de chamada).
 
 **Trade-off.** Nenhum relevante — os três são fixos na prática (nada no
@@ -147,7 +147,7 @@ dificuldade inválida, o `print` do aviso (`'⚠️ Por favor, escolha...'`)
 lançava `UnicodeEncodeError`, porque sem console UTF-8 o Python cai para a
 codepage do sistema (`cp1252`), que não tem esses caracteres. Essa etapa
 roda **antes** do `curses.wrapper` assumir o terminal — é texto normal,
-sujeito ao mesmo problema já documentado no `pedra-papel-tesoura`
+sujeito ao mesmo problema já documentado no `pedra_papel_tesoura`
 (ADR-4 daquela spec). Descartar (a): é a causa raiz do crash. Descartar
 (b): o emoji é parte da voz didática do projeto; removê-lo é perda maior
 que o custo de uma linha de configuração.

@@ -259,7 +259,7 @@ troca as sugestões por uma só:
 ```
 
 Os exemplos comentados ocupam o mesmo lugar, entre o título e o menu; as notas abaixo são as
-calculadas pelo protótipo das regras:
+calculadas pelas regras deste design:
 
 ```text
 🔑 123mudar: 0 de 4, muito fraca
