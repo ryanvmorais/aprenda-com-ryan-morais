@@ -99,7 +99,8 @@ Specs em `specs/NNN-nome/` (`requirements.md` + `design.md` + `tasks.md`,
 frontmatter idêntico nos três). Ver `specs/README.md` para convenções e
 índice completo. `specs/001-calculadora-simples/` documenta por engenharia
 reversa o comportamento atual e os ADRs das correções feitas na
-modernização — é a spec-ouro de formato para as próximas.
+modernização — é a spec-ouro de formato para as próximas specs deste
+projeto.
 
 Antes de abrir o PR, atualize o `README.md` (e o `README.en.md`) e a spec se o
 comportamento ou a documentação mudou, e rode o portão de qualidade.

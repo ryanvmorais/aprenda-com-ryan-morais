@@ -100,7 +100,7 @@ commitar.
 Specs em `specs/NNN-nome/` (`requirements.md` → `design.md` → `tasks.md`),
 com aprovação de cada fase antes da seguinte. A spec `001-jogo-pedra-papel-tesoura` foi
 escrita por **engenharia reversa** (o jogo já estava pronto) e é o
-padrão-ouro de formato para specs futuras neste repositório — ver
+padrão-ouro de formato para as próximas specs deste projeto — ver
 [`specs/README.md`](specs/README.md).
 
 Antes de abrir o PR, atualize o `README.md` (e o `README.en.md`) e a spec se o

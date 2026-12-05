@@ -83,7 +83,7 @@ nunca se reformata manualmente contra ele.
 O que estudar:
 - `uv run black .` — não tenta entender a saída, só confie nela.
 - `target-version` — por que este projeto trava em `py312` (o piso de
-  `requires-python`), mesmo rodando localmente em Python 3.14.
+  `requires-python`), mesmo rodando em versões mais novas, como as do CI.
 
 Docs: https://black.readthedocs.io/
 
