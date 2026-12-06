@@ -1,6 +1,6 @@
 ![Snake Game in Python: animation of a game in the terminal, where the snake eats eight fruits, grows, hits the border and the game shows "Fim de Jogo! Frutas coletadas: 8" (game over, fruits collected: 8)](assets/jogo-da-cobrinha-python-terminal-partida.svg)
 
-# 🐍 Snake Game in Python | Programming Logic Exercise
+# 🐍 Snake Game
 
 **English** · [Português (Brasil)](README.md)
 
@@ -34,11 +34,11 @@ This exercise was designed to consolidate essential algorithm concepts:
 
 For beginners, the biggest challenge is not the syntax but **building the reasoning**. Here is the step-by-step construction of this game:
 
-1. **Dynamic body modeling:** the snake is not a single object but a **list of coordinates** `[[y, x], [y, x]]`. The "head" is always the first item (index `0`), and the rest of the list forms the trail we call the body.
-2. **The math of movement:** instead of "pushing" each segment of the snake, we use a logic trick: on every turn, we compute and insert a **new head** in the chosen direction. If the snake eats nothing, we remove the last item of the list (the tail). This constant swap creates the illusion of movement.
+1. **Dynamic body modeling:** the snake is not a single object but a **list of coordinates** `[[y, x], [y, x]]`. The "head" is always the first item (index `0`), and the rest of the list forms the trail, the body.
+2. **The math of movement:** instead of "pushing" each segment of the snake, the code uses a logic trick: on every turn, it computes and inserts a **new head** in the chosen direction. If the snake eats nothing, it removes the last item of the list (the tail). This constant swap creates the illusion of movement.
 3. **Collision detection:** the system watches the head's coordinate in real time. If it equals the border limits (row `0` or `height - 1`, column `0` or `width - 1`) or matches any coordinate already in the body list, the game detects the impact and ends the match.
-4. **Ecosystem and feeding:** we use the `random` library to draw positions for the fruit. When the head occupies the same position as the fruit, the system increments the score and **does not remove the tail** on that turn, so the snake grows naturally.
-5. **Preventing opposite movement:** to avoid "logical suicide", we implement a lock that keeps the snake from turning 180° instantly (e.g. trying to go up when it is already going down). The command is only accepted if it is a side turn.
+4. **Ecosystem and feeding:** the code uses the `random` library to draw positions for the fruit. When the head occupies the same position as the fruit, the system increments the score and **does not remove the tail** on that turn, so the snake grows naturally.
+5. **Preventing opposite movement:** to avoid "logical suicide", the code has a lock that keeps the snake from turning 180° instantly (e.g. trying to go up when it is already going down). The command is only accepted if it is a side turn.
 6. **The heart of the game (game loop):** a `while True` loop coordinates the game's time. It clears the screen, draws the actors (`ASCII` characters), reads the keyboard input and waits a few milliseconds before repeating everything, so the game does not run too fast for the human eye.
 7. **Abstraction with functions:** the code is split into specialist functions (such as `mover_cobra` and `verificar_colisoes`), which makes maintenance easier and lets you understand the role of each piece in how the whole system works.
 

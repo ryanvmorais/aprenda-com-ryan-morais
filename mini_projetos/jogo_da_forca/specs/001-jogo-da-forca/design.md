@@ -33,7 +33,7 @@ cabeça numa leitura de cima para baixo.
 
 ## Layout de módulos
 
-```
+```text
 main.py            # constantes, funções do jogo e main() (ponto de entrada)
 tests/test_main.py # suíte pytest
 ```
@@ -55,7 +55,7 @@ Constante `ERROS_MAXIMOS = 6` e constante `FORCA: list[str]`, com 7 desenhos em 
 índice é o número de erros: o `FORCA[0]` é só o poste, e cada erro acrescenta uma parte (cabeça,
 tronco, braço esquerdo, braço direito, perna esquerda, perna direita). O `FORCA[6]`:
 
-```
+```text
   +---+
   |   |
   O   |
@@ -163,7 +163,7 @@ saída pelo terminal, descrita nos requisitos funcionais. Como a tela é limpa a
 terminal mostra sempre um quadro só. O quadro ilustrativo abaixo é o da palavra "maçã", depois das
 tentativas `a`, `e` e `r` (o texto exato de cada mensagem fica no `main.py`):
 
-```
+```text
 Tema: frutas
 
   +---+
@@ -187,7 +187,7 @@ nenhuma frase precisar de plural. Na vitória, o último quadro termina com "�
 palavra: MAÇÃ! Erros cometidos: 2."; na derrota, com "💀 A forca completou. A palavra era MAÇÃ.".
 No fim da sessão:
 
-```
+```text
 Jogar de novo? (s/n): n
 
 Placar da sessão:

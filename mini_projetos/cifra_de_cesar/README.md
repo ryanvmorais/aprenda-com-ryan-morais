@@ -1,6 +1,6 @@
 ![Cifra de César em Python: animação de uma sessão que cifra a frase "O segredo da mensagem está nas letras." com a chave 7, com o aviso de que os acentos foram tirados, e depois quebra o texto cifrado pela frequência das letras, que acha a chave 7 e mostra a frase de volta, até sair](assets/cifra-de-cesar-python-terminal-sessao.svg)
 
-# 🔐 Cifra de César em Python | Exercício de Lógica de Programação
+# 🔐 Cifra de César
 
 [English](README.en.md) · **Português (Brasil)**
 

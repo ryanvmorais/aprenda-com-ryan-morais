@@ -41,29 +41,22 @@ uv lock --upgrade-package <pacote>
 
 ## Arquitetura
 
-```
-main.py              # todas as funções do jogo + ciclo_do_jogo (ponto de entrada)
-tests/test_main.py   # suíte pytest (40 casos), com _FakeJanela (curses.window falsa)
-tests/test_readme_en.py # confere que README.en.md segue a estrutura do README.md
-README.en.md         # versão em inglês do README (mesmas seções, mesma ordem)
-tests/__init__.py    # torna tests/ um pacote (vazio)
-docs/stack.md         # o que cada peça da stack faz e por quê
-specs/                # spec-driven development (ver specs/README.md)
-  001-jogo-da-cobrinha/
-iniciar_jogo.bat      # atalho Windows: uv run main.py (fallback: python main.py)
-iniciar_jogo.sh       # atalho Linux/macOS: uv run main.py (fallback: python3 main.py)
-pyproject.toml        # gerenciado por uv — windows-curses (win32) + grupo dev
-                       # com ruff/black/mypy/pytest
-uv.lock               # lock do grafo de dependências — nunca editar à mão
-.python-version       # fixa o Python 3.14 no uv (o windows-curses não tem wheel para o 3.15)
-../../.gitattributes  # LF fixo nos atalhos .sh e CRLF nos .bat; vale para o repositório inteiro, na raiz
-.gitignore            # só a exceção deste projeto: versiona o .python-version
-assets/               # jogo-da-cobrinha-python-terminal-partida.svg, a animação de uma partida no topo do README
-LICENSE               # licença MIT
-../../CONTRIBUTING.md # com CODE_OF_CONDUCT.md e SECURITY.md: valem para o repositório inteiro, na raiz
-../../.github/   # CI, CodeQL, pip-audit, Dependabot, templates e os scripts da raiz
-                 # (scripts/conferir_impessoalidade.py, para o repositório inteiro): ficam na raiz
-```
+O programa inteiro está em `main.py`: todas as funções do jogo e o
+`ciclo_do_jogo`, ponto de entrada. A suíte fica em `tests/test_main.py`, e o
+`tests/test_readme_en.py` confere que o `README.en.md` segue as seções do
+`README.md`, na mesma ordem. Os atalhos `iniciar_jogo.bat` (Windows) e
+`iniciar_jogo.sh` (Linux e macOS) rodam `uv run main.py` (sem o uv, caem no
+Python do sistema); a animação do topo do README fica em `assets/`. O `uv.lock`
+trava o grupo de desenvolvimento e nunca se edita à mão. A única dependência de
+runtime é o `windows-curses`, só no Windows. O `.python-version` fixa o Python
+3.14 no uv, porque o `windows-curses` não tem wheel para o 3.15, e o
+`.gitignore` do projeto só abre a exceção para versioná-lo. Os testes usam a
+`_FakeJanela`, uma `curses.window` falsa.
+
+O que vale para o repositório inteiro fica na raiz, não aqui: o `.gitattributes`
+(LF em tudo e CRLF nos `.bat`), o `CONTRIBUTING.md`, o `CODE_OF_CONDUCT.md`, o
+`SECURITY.md` e o `.github/` (CI, CodeQL, pip-audit, Dependabot, templates e o
+`scripts/conferir_impessoalidade.py`).
 
 ### `main.py`
 

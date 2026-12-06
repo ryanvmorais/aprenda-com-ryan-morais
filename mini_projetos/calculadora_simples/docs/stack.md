@@ -19,7 +19,7 @@ O que é/faz: linguagem em que o projeto inteiro é escrito. A calculadora usa
 só a biblioteca padrão (`os`, `sys`, `io`) — nenhum pacote externo é
 necessário para rodar o programa.
 
-Por que esta: é a linguagem do exercício desde a concepção do repositório —
+Por que este: é a linguagem do exercício desde a concepção do repositório —
 o objetivo educacional é praticar dicionários, loops e tratamento de erros em
 Python, não comparar linguagens.
 
@@ -39,7 +39,7 @@ O que é/faz: gerenciador de projetos Python — cria e mantém o ambiente
 virtual (`.venv`), resolve e fixa versões (`uv.lock`), e roda comandos dentro
 do ambiente certo sem precisar ativá-lo manualmente (`uv run`).
 
-Por que esta: substitui `pip` + `venv` manuais (o que o projeto usava antes, via
+Por que este: substitui `pip` + `venv` manuais (o que o projeto usava antes, via
 `requirements.txt`) por um fluxo único, rápido e reprodutível — hoje o fluxo
 padrão em projetos Python novos.
 
@@ -60,7 +60,7 @@ Docs: https://docs.astral.sh/uv/
 O que é/faz: lint e organização de imports num binário só (substitui
 flake8 + isort + várias outras ferramentas de uma vez).
 
-Por que esta: é o linter Python mais rápido hoje e já é o padrão em projetos
+Por que este: é o linter Python mais rápido hoje e já é o padrão em projetos
 Python novos — regra deste projeto: `select = ["E", "F", "I", "UP", "B", "SIM",
 "C4", "RUF"]`.
 
@@ -76,7 +76,7 @@ Docs: https://docs.astral.sh/ruff/
 O que é/faz: formatador de código — decide indentação, aspas, quebras de
 linha, sem opção de configuração além do `line-length`.
 
-Por que esta: é o formatador Python de-facto (não há o que discutir sobre
+Por que este: é o formatador Python de-facto (não há o que discutir sobre
 estilo — o black decide, e todo mundo segue), e a "briga zero" é o ponto:
 nunca se reformata manualmente contra ele.
 
@@ -92,7 +92,7 @@ Docs: https://black.readthedocs.io/
 O que é/faz: checador de tipos estático — lê as anotações (`-> float`,
 `list[str]`, etc.) e aponta inconsistências antes de rodar o programa.
 
-Por que esta: é o type checker de referência do ecossistema Python (o próprio
+Por que este: é o type checker de referência do ecossistema Python (o próprio
 CPython e o typeshed são mantidos em conjunto com ele); `strict = true` pega
 o máximo de erro possível num projeto pequeno onde isso não pesa no fluxo.
 
@@ -111,7 +111,7 @@ O que é/faz: framework de testes — descobre funções `test_*`, roda cada uma
 como um caso isolado, e fornece fixtures prontas (`capsys` para capturar
 saída, `monkeypatch` para substituir `input()` e funções por versões falsas).
 
-Por que esta: é o framework de testes padrão do ecossistema Python hoje —
+Por que este: é o framework de testes padrão do ecossistema Python hoje —
 sintaxe simples (`assert` puro, sem `self.assertEqual`), e as fixtures
 `capsys`/`monkeypatch` resolvem exatamente o que este projeto precisa: testar
 um loop interativo sem um terminal de verdade.
@@ -139,7 +139,7 @@ O que é/faz: serviço de automação do GitHub. O `ci.yml` roda `ruff`, `black
 3.15, para provar que o código funciona em todas as versões que o projeto diz
 suportar.
 
-Por que esta: é grátis para repositório público e já vive junto do código e
+Por que este: é grátis para repositório público e já vive junto do código e
 dos PRs — não há servidor de CI separado para manter. As Actions são fixadas
 pelo SHA do commit (a versão vai no comentário), porque uma tag pode ser
 movida depois de publicada e o SHA não; o runner tem rótulo fixo
@@ -158,7 +158,7 @@ O que é/faz: analisador estático de segurança do GitHub. Lê o código Python
 procura de padrões de vulnerabilidade (injeção, uso inseguro de `os.system`
 com entrada externa etc.) e mostra os achados na aba Security.
 
-Por que esta: roda como Action oficial, sem conta nem serviço extra. Também
+Por que este: roda como Action oficial, sem conta nem serviço extra. Também
 roda uma vez por semana, para as consultas novas do CodeQL valerem sem
 mudança no repositório.
 
@@ -175,7 +175,7 @@ O que é/faz: confere as versões do `uv.lock` contra a base pública de
 vulnerabilidades conhecidas (CVEs). O `pip-audit.yml` roda toda segunda às
 09:00 de São Paulo e à mão (`workflow_dispatch`).
 
-Por que esta: o CI só roda em PR e o Dependabot nem sempre abre PR de
+Por que este: o CI só roda em PR e o Dependabot nem sempre abre PR de
 correção, então uma CVE publicada depois do último PR passaria despercebida.
 Contra as alternativas: os Dependabot alerts só avisam e dependem do Dependabot
 funcionar; o Safety depende de uma base própria da empresa; o OSV-Scanner serviria,
@@ -197,7 +197,7 @@ O que é/faz: robô do GitHub que abre PRs de atualização de dependências
 (`uv` e `github-actions`), aos domingos, agrupados por ecossistema; um major
 vem em PR próprio. Uma versão nova espera 7 dias (cooldown) antes de virar PR.
 
-Por que esta: manter ruff, black, mypy, pytest e as Actions em dia sem
+Por que este: manter ruff, black, mypy, pytest e as Actions em dia sem
 lembrar de olhar. Contra o Renovate: mais configurável, mas exige instalar
 um app à parte; o Dependabot já vem no GitHub e cobre `uv` e Actions. O cooldown evita adotar uma release recém-saída que pode
 quebrar no dia da publicação; as security updates ignoram o cooldown.

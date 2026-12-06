@@ -1,6 +1,6 @@
 ![CPF Validator in Python: animation of a session that validates the Receita Federal example with punctuation, rejects the same number with the last digit changed and shows the math of the two check digits in the step-by-step mode, until it quits](assets/validador-de-cpf-python-terminal-sessao.svg)
 
-# 🔢 CPF Validator in Python | Programming Logic Exercise
+# 🔢 CPF Validator
 
 **English** · [Português (Brasil)](README.md)
 

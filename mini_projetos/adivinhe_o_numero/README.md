@@ -1,6 +1,6 @@
 ![Adivinhe o Número em Python: animação de uma partida no nível médio, com as dicas "maior" e "menor", um palpite em texto recusado e o acerto na terceira tentativa, até o resumo de recordes](assets/adivinhe-o-numero-python-terminal-sessao.svg)
 
-# 🔢 Adivinhe o Número em Python | Exercício de Lógica de Programação
+# 🔢 Adivinhe o Número
 
 [English](README.en.md) · **Português (Brasil)**
 

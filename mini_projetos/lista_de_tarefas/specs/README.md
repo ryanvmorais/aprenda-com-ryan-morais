@@ -31,7 +31,7 @@ o fluxo de toda spec deste projeto.
 
 ## Workflow
 
-```
+```text
 requirements.md (rascunho) --[aprovação]--> (aprovado)
         |
         v
@@ -46,9 +46,9 @@ implementação, tarefa a tarefa --[portão de qualidade]--> concluído
 
 ## Índice / Roadmap
 
-| Spec | Escopo | Entrega | Status |
-|---|---|---|---|
-| [001-lista-de-tarefas](001-lista-de-tarefas/requirements.md) | O programa completo: adicionar, concluir ou reabrir, editar e remover tarefas com a data de criação, lista sempre à vista, gravação atômica em JSON a cada alteração, cópia do arquivo corrompido, limpeza de tela multiplataforma | — | concluído |
+| Spec | Escopo | Status |
+|---|---|---|
+| [001-lista-de-tarefas](001-lista-de-tarefas/requirements.md) | O programa completo: adicionar, concluir ou reabrir, editar e remover tarefas com a data de criação, lista sempre à vista, gravação atômica em JSON a cada alteração, cópia do arquivo corrompido, limpeza de tela multiplataforma | concluído |
 
 ## Notas de manutenção
 

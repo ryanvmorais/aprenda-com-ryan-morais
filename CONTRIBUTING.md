@@ -4,10 +4,10 @@ Este repositório é um laboratório de estudo: mini projetos, cursos e tutoriai
 
 ## 🚀 O que você pode aprimorar?
 
-1.  **Correções:** Aponte ou corrija um erro de código, um comando que não roda mais ou um trecho do README que não ficou claro.
-2.  **Novas Funcionalidades:** Implemente uma das "Atividades para praticar" do README de um mini projeto ou proponha um desafio novo.
-3.  **Testes:** Cubra um caso que a suíte ainda não testa, como uma entrada inválida ou um limite.
-4.  **Documentação:** Enriqueça as Docstrings, os comentários didáticos ou a versão em inglês do README (`README.en.md`).
+1.  **Correções:** aponte ou corrija um erro de código, um comando que não roda mais ou um trecho do README que não ficou claro.
+2.  **Novas funcionalidades:** implemente uma das "Atividades para praticar" do README de um mini projeto ou proponha um desafio novo.
+3.  **Testes:** cubra um caso que a suíte ainda não testa, como uma entrada inválida ou um limite.
+4.  **Documentação:** enriqueça as docstrings, os comentários didáticos ou a versão em inglês do README (`README.en.md`).
 
 ## 🛠️ Como enviar sua sugestão:
 

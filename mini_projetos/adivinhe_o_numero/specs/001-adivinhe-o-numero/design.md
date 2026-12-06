@@ -27,7 +27,7 @@ nova de mini-projetos, e o fluxo precisa caber na cabeça numa leitura de cima p
 
 ## Layout de módulos
 
-```
+```text
 main.py            # constantes, funções do jogo e main() (ponto de entrada)
 tests/test_main.py # suíte pytest
 ```
@@ -115,7 +115,7 @@ Nenhuma: é um programa de terminal, sem rede, arquivo ou API. A única "interfa
 saída pelo terminal, descrita nos requisitos funcionais. Uma sessão ilustrativa, com a vitória no
 nível médio (o texto exato de cada mensagem fica no `main.py`):
 
-```
+```text
 Escolha o nível:
   1 - Fácil   (1 a 50, 10 tentativas)
   2 - Médio   (1 a 100, 8 tentativas)

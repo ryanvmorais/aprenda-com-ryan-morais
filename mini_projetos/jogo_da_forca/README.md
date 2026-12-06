@@ -1,6 +1,6 @@
 ![Jogo da Forca em Python: animação de uma partida com a palavra "maçã", em que a letra A revela o A e o Ã, uma entrada de duas letras é recusada, a letra C revela o Ç e a vitória vem com um erro, até o placar da sessão](assets/jogo-da-forca-python-terminal-sessao.svg)
 
-# 🪢 Jogo da Forca em Python | Exercício de Lógica de Programação
+# 🪢 Jogo da Forca
 
 [English](README.en.md) · **Português (Brasil)**
 

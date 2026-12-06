@@ -1,6 +1,6 @@
 ![Verificador de Força de Senha em Python: animação de uma sessão que verifica Senha@123, com nota 2 de 4 por causa da sequência, e uma frase-senha de quatro palavras, com nota 4 de 4, sem que a senha apareça ao ser digitada, e depois mostra os exemplos comentados, das notas 0 a 4, até sair](assets/verificador-de-forca-de-senha-python-terminal-sessao.svg)
 
-# 🔎 Verificador de Força de Senha em Python | Exercício de Lógica de Programação
+# 🔎 Verificador de Força de Senha
 
 [English](README.en.md) · **Português (Brasil)**
 

@@ -1,6 +1,6 @@
 ![Rock, Paper, Scissors in Python: animation of three rounds in the terminal, with the scoreboard and each result, until the session ends 2 x 1](assets/pedra-papel-tesoura-python-terminal-sessao.svg)
 
-# ✂️ Rock, Paper, Scissors in Python | Programming Logic Exercise
+# ✂️ Rock, Paper, Scissors
 
 **English** · [Português (Brasil)](README.md)
 
@@ -34,12 +34,12 @@ This exercise was designed to consolidate essential algorithm concepts:
 
 For beginners, the biggest challenge is not the syntax but **building the reasoning**. Here is the step-by-step construction of this game:
 
-1. **Making the choice easy (lists and indexes):** instead of asking the user to type "pedra" (and risk a mistyped letter breaking the code), we use a list: `['pedra', 'papel', 'tesoura']`. The user only types a number (0, 1 or 2). Python understands that 0 is Rock, 1 is Paper and 2 is Scissors. This avoids errors and makes the game faster.
-2. **The dictionary "trick" (win rules):** you know that pile of `if` and `else` we usually write? Here we use a **dictionary**. It works like a table: we say that Rock beats Scissors, Paper beats Rock, and so on. The code only needs to look at this "table" to know who won. It is much cleaner and easier to read!
-3. **Organizing the house (classes and that `self` thing):** we use a **class** called `PedraPapelTesoura`. Think of it as a box that holds everything the game needs: the score, the rules and the moves. `self` lets the game know it is changing its *own* score and not something outside. This avoids the mess of variables scattered around the code.
+1. **Making the choice easy (lists and indexes):** instead of asking the user to type "pedra" (and risk a mistyped letter breaking the code), the code uses a list: `['pedra', 'papel', 'tesoura']`. The user only types a number (0, 1 or 2). Python understands that 0 is Rock, 1 is Paper and 2 is Scissors. This avoids errors and makes the game faster.
+2. **The dictionary "trick" (win rules):** instead of a pile of `if` and `else`, the code uses a **dictionary**. It works like a table: Rock beats Scissors, Paper beats Rock, and so on. The code only needs to look at this "table" to know who won. It is much cleaner and easier to read!
+3. **Organizing the house (classes and that `self` thing):** the code uses a **class** called `PedraPapelTesoura`. Think of it as a box that holds everything the game needs: the score, the rules and the moves. `self` lets the game know it is changing its *own* score and not something outside. This avoids the mess of variables scattered around the code.
 4. **The heart of the game (game loop):** the game runs inside a *loop* that does not stop until you ask. It always follows this order: `clear the screen` -> `ask for your move` -> `draw the computer's move` -> `show who won` -> `ask if you want to play again`. That is how almost every game works!
-5. **Talking to your computer:** we use a special command (`os.system`) to talk to the operating system (`Windows`, `Mac` or `Linux`). It finds out which system you use and clears the terminal screen automatically, making the game look much nicer and tidier.
-6. **Protection against errors (try/except):** what if the game asks for a number and the user types a letter? Normally the program would close with an ugly error. Here we use `try/except`, which "tries" to do something and, if it fails, politely warns the user instead of crashing everything.
+5. **Talking to your computer:** the code uses a special command (`os.system`) to talk to the operating system (`Windows`, `Mac` or `Linux`). It finds out which system you use and clears the terminal screen automatically, making the game look much nicer and tidier.
+6. **Protection against errors (try/except):** what if the game asks for a number and the user types a letter? Normally the program would close with an ugly error. Here the code uses `try/except`, which "tries" to do something and, if it fails, politely warns the user instead of crashing everything.
 
 ---
 

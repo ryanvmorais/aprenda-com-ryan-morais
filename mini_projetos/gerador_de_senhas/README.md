@@ -1,6 +1,6 @@
 ![Gerador de Senhas em Python: animação de uma sessão que gera uma senha forte com a entropia, recusa um tamanho fora da faixa e monta uma senha personalizada sem símbolos e sem os caracteres parecidos e mostra o random repetindo a mesma senha com a mesma semente, até sair](assets/gerador-de-senhas-python-terminal-sessao.svg)
 
-# 🔐 Gerador de Senhas em Python | Exercício de Lógica de Programação
+# 🔐 Gerador de Senhas
 
 [English](README.en.md) · **Português (Brasil)**
 

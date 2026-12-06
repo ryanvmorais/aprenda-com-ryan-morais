@@ -1,6 +1,6 @@
 ![Jogo da Velha em Python: animação de uma partida no terminal contra a máquina, em que o tabuleiro enche jogada a jogada e X vence na diagonal](assets/jogo-da-velha-python-terminal-sessao.svg)
 
-# ⭕ Jogo da Velha em Python | Exercício de Lógica de Programação
+# ⭕ Jogo da Velha
 
 [English](README.en.md) · **Português (Brasil)**
 
@@ -34,13 +34,13 @@ Este exercício foi estruturado para consolidar conceitos essenciais de algoritm
 
 Para quem está começando, o maior desafio não é a sintaxe, mas a **montagem do raciocínio**. Confira o passo a passo da construção deste jogo:
 
-1. **Abstração e Modelagem:** imagine o tabuleiro como uma matriz 3x3. No Python, usamos uma **lista de listas** para representar isso, permitindo acessar cada quadrado através de coordenadas como `tabuleiro[0][1]`.
+1. **Abstração e Modelagem:** imagine o tabuleiro como uma matriz 3x3. No Python, o código usa uma **lista de listas** para representar isso, permitindo acessar cada quadrado através de coordenadas como `tabuleiro[0][1]`.
 2. **UX e Fluxo de Jogo:** o jogo funciona em ciclos. O usuário interage via terminal, o sistema valida a jogada e utiliza `os.system` para limpar a tela, criando a sensação de um aplicativo dinâmico e organizado.
-3. **Arquitetura com POO:** utilizamos **Programação Orientada a Objetos (POO)** para organizar o código. A classe `JogoDaVelha` centraliza toda a lógica e armazena o "estado" da partida (quem venceu, de quem é a vez e como está o tabuleiro).
+3. **Arquitetura com POO:** o código se organiza com **Programação Orientada a Objetos (POO)**. A classe `JogoDaVelha` centraliza toda a lógica e armazena o "estado" da partida (quem venceu, de quem é a vez e como está o tabuleiro).
 4. **Inicialização:** todo início (ou reinício) de partida limpa as variáveis de controle e gera um novo tabuleiro preenchido apenas com espaços vazios (`' '`).
-5. **Algoritmo de Vitória:** desenvolvemos uma lógica matemática que varre as **8 possibilidades de vitória**: 3 linhas, 3 colunas e 2 diagonais. Se três símbolos iguais forem detectados em sequência, o jogo identifica o vencedor.
+5. **Algoritmo de Vitória:** o código tem uma lógica matemática que varre as **8 possibilidades de vitória**: 3 linhas, 3 colunas e 2 diagonais. Se três símbolos iguais forem detectados em sequência, o jogo identifica o vencedor.
 6. **O "Game Loop":** o coração do projeto é a função `main()`. Ela coordena a orquestra: `desenha o tabuleiro` -> `processa jogada do usuário` -> `verifica vitória` -> `processa jogada aleatória da máquina` -> `verifica vitória` -> `repete`.
-7. **Tratamento de Erros:** implementamos blocos `try/except` para que o programa não quebre caso o usuário digite algo inesperado (como letras em vez de números), garantindo uma experiência estável.
+7. **Tratamento de Erros:** o código usa blocos `try/except` para que o programa não quebre caso o usuário digite algo inesperado (como letras em vez de números), garantindo uma experiência estável.
 
 ---
 

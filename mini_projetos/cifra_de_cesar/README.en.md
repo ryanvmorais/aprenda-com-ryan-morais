@@ -1,6 +1,6 @@
 ![Caesar Cipher in Python: animation of a session that encrypts the sentence "O segredo da mensagem está nas letras." (The secret of the message is in the letters.) with key 7, with the notice that the accents were removed, then breaks the ciphertext through letter frequency, which finds key 7 and shows the sentence back, until it exits](assets/cifra-de-cesar-python-terminal-sessao.svg)
 
-# 🔐 Caesar Cipher in Python | Programming Logic Exercise
+# 🔐 Caesar Cipher
 
 **English** · [Português (Brasil)](README.md)
 

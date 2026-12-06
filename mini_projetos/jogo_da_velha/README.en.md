@@ -1,6 +1,6 @@
 ![Tic Tac Toe in Python: animation of a terminal match against the machine, where the board fills move by move and X wins on the diagonal](assets/jogo-da-velha-python-terminal-sessao.svg)
 
-# ⭕ Tic Tac Toe in Python | Programming Logic Exercise
+# ⭕ Tic Tac Toe
 
 **English** · [Português (Brasil)](README.md)
 
@@ -34,13 +34,13 @@ This exercise was designed to consolidate essential algorithm concepts:
 
 For beginners, the biggest challenge is not the syntax but **building the reasoning**. Here is the step-by-step construction of this game:
 
-1. **Abstraction and modeling:** picture the board as a 3x3 matrix. In Python we use a **list of lists** to represent it, which lets us reach each square through coordinates such as `tabuleiro[0][1]`.
+1. **Abstraction and modeling:** picture the board as a 3x3 matrix. In Python the code uses a **list of lists** to represent it, which reaches each square through coordinates such as `tabuleiro[0][1]`.
 2. **UX and game flow:** the game works in cycles. The user interacts through the terminal, the system validates the move and uses `os.system` to clear the screen, giving the feel of a dynamic, tidy application.
-3. **Architecture with OOP:** we use **Object-Oriented Programming (OOP)** to organize the code. The `JogoDaVelha` class centralizes all the logic and stores the match "state" (who won, whose turn it is and what the board looks like).
+3. **Architecture with OOP:** the code is organized with **Object-Oriented Programming (OOP)**. The `JogoDaVelha` class centralizes all the logic and stores the match "state" (who won, whose turn it is and what the board looks like).
 4. **Initialization:** every start (or restart) of a match clears the control variables and builds a new board filled only with empty spaces (`' '`).
-5. **Win algorithm:** we developed a mathematical logic that scans the **8 winning possibilities**: 3 rows, 3 columns and 2 diagonals. If three equal symbols are found in a row, the game identifies the winner.
+5. **Win algorithm:** the code has a mathematical logic that scans the **8 winning possibilities**: 3 rows, 3 columns and 2 diagonals. If three equal symbols are found in a row, the game identifies the winner.
 6. **The "game loop":** the heart of the project is the `main()` function. It conducts the orchestra: `draw the board` -> `process the user's move` -> `check for a win` -> `process the machine's random move` -> `check for a win` -> `repeat`.
-7. **Error handling:** we use `try/except` blocks so the program does not break if the user types something unexpected (such as letters instead of numbers), ensuring a stable experience.
+7. **Error handling:** the code uses `try/except` blocks so the program does not break if the user types something unexpected (such as letters instead of numbers), ensuring a stable experience.
 
 ---
 

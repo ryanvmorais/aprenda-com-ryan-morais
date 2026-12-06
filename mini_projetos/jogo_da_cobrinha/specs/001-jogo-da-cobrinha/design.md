@@ -24,7 +24,7 @@ leitura.
 
 ## Layout de módulos
 
-```
+```text
 main.py            # todas as funções do jogo + ciclo_do_jogo (ponto de entrada)
 tests/test_main.py # suíte pytest, com uma curses.window falsa (_FakeJanela)
 ```
