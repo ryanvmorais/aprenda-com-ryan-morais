@@ -180,7 +180,8 @@ correção, então uma CVE publicada depois do último PR passaria despercebida.
 Contra as alternativas: os Dependabot alerts só avisam e dependem do Dependabot
 funcionar; o Safety depende de uma base própria da empresa; o OSV-Scanner serviria,
 mas o `pip-audit` é mantido pela PyPA e lê direto o formato de requirements
-que o `uv export` gera. Run vermelho significa vulnerabilidade conhecida no lock; a resposta é
+que o `uv export` gera. Run vermelho significa vulnerabilidade de severidade alta, crítica ou
+desconhecida no lock; a resposta é
 atualizar as dependências.
 
 O que estudar:

@@ -182,7 +182,8 @@ revisar um PR de bump (changelog, CI verde).
 ### pip-audit (semanal)
 
 Toda segunda, 09:00 de São Paulo, exporta o `uv.lock` e procura CVEs conhecidas
-nas dependências travadas. Run vermelho = vulnerabilidade no lock.
+nas dependências travadas. Run vermelho = vulnerabilidade de severidade alta,
+crítica ou desconhecida no lock (baixa e moderada saem no log).
 
 **Por que esta:** o CI só roda em PR e o Dependabot nem sempre abre PR de
 correção; sem esta auditoria, uma CVE nova passaria despercebida até o PR

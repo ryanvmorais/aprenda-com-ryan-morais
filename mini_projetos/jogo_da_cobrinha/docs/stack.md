@@ -176,7 +176,7 @@ Confere o `uv.lock` contra a base de CVEs conhecidas toda segunda, às 09:00
 
 **Por que esta:** o CI só roda em PR e o Dependabot nem sempre abre PR de
 correção, então uma CVE publicada depois do último PR passaria despercebida.
-Run vermelho = vulnerabilidade conhecida no lock.
+Run vermelho = vulnerabilidade de severidade alta, crítica ou desconhecida no lock.
 
 **Estudar:** `../../.github/workflows/pip-audit.yml`, `uv export` (gera a lista que
 o `pip-audit` lê).

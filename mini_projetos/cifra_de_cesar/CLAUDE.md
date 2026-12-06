@@ -64,7 +64,7 @@ assets/               # cifra-de-cesar-python-terminal-sessao.svg: animação de
 LICENSE               # licença MIT
 ../../.gitattributes  # LF em tudo e CRLF nos .bat; vale para o repositório inteiro, na raiz
 ../../CONTRIBUTING.md # com CODE_OF_CONDUCT.md e SECURITY.md: valem para o repositório inteiro, na raiz
-../../.github/   # CI, CodeQL, pip-audit, Dependabot, templates e o script de impessoalidade
+../../.github/   # CI, CodeQL, pip-audit, Dependabot, templates e os scripts da raiz
                  # (scripts/conferir_impessoalidade.py, para o repositório inteiro): ficam na raiz
 ```
 
