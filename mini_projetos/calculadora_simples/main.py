@@ -17,7 +17,9 @@ import io
 import os
 import sys
 
-# --- Funcoes de Configuracao e Interface ---
+# ---------------------------------------------------------------------------
+# Funções de configuração e interface
+# ---------------------------------------------------------------------------
 
 
 def limpar_tela() -> None:
@@ -39,7 +41,10 @@ def exibir_menu(lista_nomes: list[str]) -> None:
         print(f"{indice} : {nome}")
 
 
-# --- Mapeamento de Dados ---
+# ---------------------------------------------------------------------------
+# Mapeamento de dados
+# ---------------------------------------------------------------------------
+
 
 # Dicionário que serve como 'banco de dados' das operações disponíveis
 operacoes = {
@@ -50,7 +55,10 @@ operacoes = {
     "^": "Exponenciação",
 }
 
-# --- Lógica de Processamento e Cálculos ---
+
+# ---------------------------------------------------------------------------
+# Lógica de processamento e cálculos
+# ---------------------------------------------------------------------------
 
 
 def realizar_calculo(num1: float, num2: float, simbolo: str) -> float:
@@ -81,7 +89,9 @@ def realizar_calculo(num1: float, num2: float, simbolo: str) -> float:
     raise ValueError(f"Símbolo de operação desconhecido: {simbolo!r}")
 
 
-# --- Loop Principal (Core) ---
+# ---------------------------------------------------------------------------
+# Loop principal
+# ---------------------------------------------------------------------------
 
 
 def calculadora() -> None:
