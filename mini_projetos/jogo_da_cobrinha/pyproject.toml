@@ -54,12 +54,12 @@ target-version = ["py312"]
 
 # --- Type checker ---
 [tool.mypy]
-python_version = "3.12"
-strict = true
-files = ["main.py", "tests"]
+python_version = "3.12"  # confere contra o piso do projeto, não o Python que roda
+strict = true  # o conjunto mais rigoroso de checagens
+files = ["main.py", "tests"]  # o que `uv run mypy` confere sem argumentos
 
 # --- Testes ---
 [tool.pytest.ini_options]
-addopts = "-ra -q"
-testpaths = ["tests"]
-pythonpath = ["."]
+addopts = "-ra -q"  # -ra: resumo de falhas e pulos no fim; -q: saída enxuta
+testpaths = ["tests"]  # procura testes só aqui, sem varrer o .venv
+pythonpath = ["."]  # permite `import main` sem empacotar o projeto

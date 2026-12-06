@@ -49,10 +49,10 @@ target-version = ["py312"]  # trava a checagem de segurança do black no piso de
 
 # --- Type checker ---
 [tool.mypy]
-strict = true
-files = ["main.py", "tests"]
+strict = true  # o conjunto mais rigoroso de checagens
+files = ["main.py", "tests"]  # o que `uv run mypy` confere sem argumentos
 
 # --- Testes ---
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["tests"]  # procura testes só aqui, sem varrer o .venv
 pythonpath = ["."]  # permite `import main` sem empacotar o projeto
