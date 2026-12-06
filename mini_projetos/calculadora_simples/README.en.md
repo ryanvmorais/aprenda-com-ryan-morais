@@ -1,6 +1,6 @@
 ![Simple Calculator in Python: animation of a terminal session that calculates 42 + 8 = 50.0, goes back to the menu, calculates 2 ^ 10 = 1024.0 and exits](assets/calculadora-simples-python-terminal-sessao.svg)
 
-# 🧮 Simple Calculator in Python | Logic and Dictionaries Exercise
+# 🧮 Simple Calculator
 
 **English** · [Português (Brasil)](README.md)
 
@@ -33,9 +33,9 @@ This exercise was designed to consolidate essential algorithm concepts:
 
 For beginners, the biggest challenge is not the syntax but **building the reasoning**. Here is the step-by-step construction of this calculator:
 
-1. **Operations dictionary:** instead of many `if` statements, we store the operations in a dictionary (`dict`). This lets the program "know" the name of each symbol automatically.
-2. **Dynamic menu:** the code walks through the dictionary and builds a numbered menu. If you add an operation later, the menu updates itself.
-3. **Safe input:** we use `int(input()) - 1` to turn the user's choice into the right Python index, which always starts at 0.
+1. **Operations dictionary:** instead of many `if` statements, the code stores the operations in a dictionary (`dict`). This lets the program "know" the name of each symbol automatically.
+2. **Dynamic menu:** the code walks through the dictionary and builds a numbered menu. A new operation shows up in the menu with no other change.
+3. **Safe input:** the code uses `int(input()) - 1` to turn the user's choice into the right Python index, which always starts at 0.
 4. **Shielding (try/except):** if the user types something wrong, the program reports the error politely instead of crashing.
 
 ---

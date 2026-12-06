@@ -1,10 +1,10 @@
 ![Learn Python, AI and Cybersecurity: cover of the Ryan Morais channel, which is in Portuguese, with the phrase "Vem aprender tecnologia comigo" (come learn tech with me) between a monitor with code and another with a padlock](assets/aprenda-com-ryan-morais-python-ia-ciberseguranca-capa.jpg)
 
-# 🚀 Learn Python, AI and Cybersecurity | Companion material for the Ryan Morais channel
+# 🚀 Learn Python, AI and Cybersecurity
 
 **English** · [Português (Brasil)](README.md)
 
-Code, exercises and tools that go with the channel. I explain programming, artificial intelligence and cybersecurity by showing the why, not just the command, and I build in public what I teach.
+Companion material for the **Ryan Morais** channel: code, exercises and tools that go with the videos. I explain programming, artificial intelligence and cybersecurity by showing the why, not just the command, and I build in public what I teach.
 
 ▶️ [Subscribe on YouTube](https://www.youtube.com/@ryanvmorais?sub_confirmation=1) · 🎙️ [Podcast](https://open.spotify.com/show/6zBFi3plnkSIMmT4bDY7i1) · ✉️ [Newsletter][newsletter] · 📝 [Blog](https://ryanmorais.com.br/blog/) · 🌐 [Website](https://ryanmorais.com.br/)
 

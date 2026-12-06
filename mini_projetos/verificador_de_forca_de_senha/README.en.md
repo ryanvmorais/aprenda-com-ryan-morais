@@ -1,6 +1,6 @@
 ![Password Strength Checker in Python: animation of a session that checks Senha@123, scored 2 out of 4 because of its sequence, and a four-word passphrase, scored 4 out of 4, without the password showing up while it is typed, then shows the annotated examples, scored 0 to 4, until it exits](assets/verificador-de-forca-de-senha-python-terminal-sessao.svg)
 
-# 🔎 Password Strength Checker in Python | Programming Logic Exercise
+# 🔎 Password Strength Checker
 
 **English** · [Português (Brasil)](README.md)
 

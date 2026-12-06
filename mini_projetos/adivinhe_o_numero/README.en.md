@@ -1,6 +1,6 @@
 ![Guess the Number in Python: animation of a match on the medium level, with the "higher" and "lower" hints, a text guess rejected and the right guess on the third try, up to the record summary](assets/adivinhe-o-numero-python-terminal-sessao.svg)
 
-# 🔢 Guess the Number in Python | Programming Logic Exercise
+# 🔢 Guess the Number
 
 **English** · [Português (Brasil)](README.md)
 

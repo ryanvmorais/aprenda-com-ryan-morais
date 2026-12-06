@@ -1,6 +1,6 @@
 ![Validador de CPF em Python: animação de uma sessão que valida o exemplo da Receita Federal com pontuação, recusa o mesmo número com o último dígito trocado e mostra a conta dos dois dígitos verificadores no modo didático, até sair](assets/validador-de-cpf-python-terminal-sessao.svg)
 
-# 🔢 Validador de CPF em Python | Exercício de Lógica de Programação
+# 🔢 Validador de CPF
 
 [English](README.en.md) · **Português (Brasil)**
 

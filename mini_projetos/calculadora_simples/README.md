@@ -1,6 +1,6 @@
 ![Calculadora Simples em Python: animação de uma sessão no terminal, que calcula 42 + 8 = 50.0, volta ao menu, calcula 2 ^ 10 = 1024.0 e encerra](assets/calculadora-simples-python-terminal-sessao.svg)
 
-# 🧮 Calculadora Simples em Python | Exercício de Lógica e Dicionários
+# 🧮 Calculadora Simples
 
 [English](README.en.md) · **Português (Brasil)**
 
@@ -33,9 +33,9 @@ Este exercício foi estruturado para consolidar conceitos essenciais de algoritm
 
 Para quem está começando, o maior desafio não é a sintaxe, mas a **montagem do raciocínio**. Confira o passo a passo da construção desta calculadora:
 
-1. **Dicionário de Operações:** em vez de usar vários `if`, guardamos as operações em um dicionário (`dict`). Isso permite que o programa "saiba" o nome de cada símbolo automaticamente.
-2. **Menu Dinâmico:** o código percorre o dicionário e cria um menu numerado. Se você adicionar uma operação no futuro, o menu se atualiza sozinho.
-3. **Captura Segura:** usamos `int(input()) - 1` para converter a escolha do usuário no índice correto do Python, que sempre começa em 0.
+1. **Dicionário de Operações:** em vez de usar vários `if`, o código guarda as operações em um dicionário (`dict`). Isso permite que o programa "saiba" o nome de cada símbolo automaticamente.
+2. **Menu Dinâmico:** o código percorre o dicionário e cria um menu numerado. Uma operação nova entra no menu sem mudar mais nada.
+3. **Captura Segura:** o código usa `int(input()) - 1` para converter a escolha do usuário no índice correto do Python, que sempre começa em 0.
 4. **Blindagem (Try/Except):** se o usuário digitar algo errado, o programa avisa o erro educadamente em vez de travar.
 
 ---

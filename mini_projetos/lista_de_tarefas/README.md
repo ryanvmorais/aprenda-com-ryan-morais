@@ -1,6 +1,6 @@
 ![Lista de Tarefas em Python: animação de uma sessão que abre a lista gravada em dias anteriores, adiciona "Comprar pão" com a data de hoje, recusa o número 7 numa lista de três tarefas e conclui "Estudar pathlib", até sair](assets/lista-de-tarefas-python-terminal-sessao.svg)
 
-# 📝 Lista de Tarefas em Python | Exercício de Lógica de Programação
+# 📝 Lista de Tarefas
 
 [English](README.en.md) · **Português (Brasil)**
 

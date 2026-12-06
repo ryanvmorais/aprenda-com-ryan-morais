@@ -1,4 +1,4 @@
-# 🎮 Mini projetos em Python | Exercícios de Lógica de Programação
+# 🎮 Mini projetos
 
 [English](README.en.md) · **Português (Brasil)**
 

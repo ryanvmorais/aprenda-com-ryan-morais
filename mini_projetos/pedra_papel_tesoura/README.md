@@ -1,6 +1,6 @@
 ![Pedra, Papel e Tesoura em Python: animação de três rodadas no terminal, com o placar e o resultado de cada uma, até a sessão terminar em 2 x 1](assets/pedra-papel-tesoura-python-terminal-sessao.svg)
 
-# ✂️ Pedra, Papel e Tesoura em Python | Exercício de Lógica de Programação
+# ✂️ Pedra, Papel e Tesoura
 
 [English](README.en.md) · **Português (Brasil)**
 
@@ -34,12 +34,12 @@ Este exercício foi estruturado para consolidar conceitos essenciais de algoritm
 
 Para quem está começando, o maior desafio não é a sintaxe, mas a **montagem do raciocínio**. Confira o passo a passo da construção deste jogo:
 
-1. **Facilitando a Escolha (Listas e Índices):** em vez de pedir para o usuário digitar "pedra" (e correr o risco de ele errar uma letra e o código travar), usamos uma lista: `['pedra', 'papel', 'tesoura']`. O usuário só digita o número (0, 1 ou 2). O Python entende que o número 0 é a Pedra, o 1 é o Papel e o 2 é a Tesoura. Isso evita erros e deixa o jogo mais rápido.
-2. **O "Truque" do Dicionário (Regras de Vitória):** sabe aquele monte de `if` e `else` que a gente costuma fazer? Aqui usamos um **Dicionário**. É como uma tabela: dizemos que a Pedra vence a Tesoura, o Papel vence a Pedra, e assim por diante. O código só precisa olhar essa "tabela" para saber quem ganhou. É muito mais limpo e fácil de ler!
-3. **Organizando a Casa (Classes e o tal do `self`):** usamos uma **Classe** chamada `PedraPapelTesoura`. Pense nela como uma caixa que guarda tudo o que o jogo precisa: o placar, as regras e as jogadas. O `self` serve para o jogo saber que ele está mexendo no seu *próprio* placar e não em algo de fora. Isso evita aquela bagunça de variáveis espalhadas pelo código.
+1. **Facilitando a Escolha (Listas e Índices):** em vez de pedir para o usuário digitar "pedra" (e correr o risco de ele errar uma letra e o código travar), o código usa uma lista: `['pedra', 'papel', 'tesoura']`. O usuário só digita o número (0, 1 ou 2). O Python entende que o número 0 é a Pedra, o 1 é o Papel e o 2 é a Tesoura. Isso evita erros e deixa o jogo mais rápido.
+2. **O "Truque" do Dicionário (Regras de Vitória):** em vez de um monte de `if` e `else`, o código usa um **Dicionário**. É como uma tabela: a Pedra vence a Tesoura, o Papel vence a Pedra, e assim por diante. O código só precisa olhar essa "tabela" para saber quem ganhou. É muito mais limpo e fácil de ler!
+3. **Organizando a Casa (Classes e o tal do `self`):** o código usa uma **Classe** chamada `PedraPapelTesoura`. Pense nela como uma caixa que guarda tudo o que o jogo precisa: o placar, as regras e as jogadas. O `self` serve para o jogo saber que ele está mexendo no seu *próprio* placar e não em algo de fora. Isso evita aquela bagunça de variáveis espalhadas pelo código.
 4. **O Coração do Jogo (Game Loop):** o jogo roda dentro de um "laço" (*loop*) que não para até você pedir. Ele segue sempre esta ordem: `limpa a tela` -> `pede sua jogada` -> `sorteia a jogada do computador` -> `mostra quem venceu` -> `pergunta se quer jogar de novo`. É assim que quase todo jogo funciona!
-5. **Conversando com o seu Computador:** usamos um comando especial (`os.system`) para falar com o sistema operacional (`Windows`, `Mac` ou `Linux`). Ele descobre qual sistema você usa e limpa a tela do terminal automaticamente, deixando o jogo com uma aparência muito mais bonita e organizada.
-6. **Proteção contra Erros (Try/Except):** e se o jogo pedir um número e o usuário digitar uma letra? Normalmente o programa fecharia com um erro feio. Aqui usamos o `try/except`, que "tenta" fazer algo e, se der erro, avisa o usuário educadamente em vez de travar tudo.
+5. **Conversando com o seu Computador:** o código usa um comando especial (`os.system`) para falar com o sistema operacional (`Windows`, `Mac` ou `Linux`). Ele descobre qual sistema você usa e limpa a tela do terminal automaticamente, deixando o jogo com uma aparência muito mais bonita e organizada.
+6. **Proteção contra Erros (Try/Except):** e se o jogo pedir um número e o usuário digitar uma letra? Normalmente o programa fecharia com um erro feio. Aqui o código usa o `try/except`, que "tenta" fazer algo e, se der erro, avisa o usuário educadamente em vez de travar tudo.
 
 ---
 

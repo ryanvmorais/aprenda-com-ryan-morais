@@ -1,6 +1,6 @@
 ![To-Do List in Python: animation of a session that opens the list saved on previous days, adds "Comprar pão" (buy bread) with today's date, rejects the number 7 in a three-task list and completes "Estudar pathlib" (study pathlib), until it quits](assets/lista-de-tarefas-python-terminal-sessao.svg)
 
-# 📝 To-Do List in Python | Programming Logic Exercise
+# 📝 To-Do List
 
 **English** · [Português (Brasil)](README.md)
 

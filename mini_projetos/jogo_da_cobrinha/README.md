@@ -1,6 +1,6 @@
 ![Jogo da Cobrinha em Python: animação de uma partida no terminal, em que a cobra come oito frutas, cresce, bate na borda e aparece "Fim de Jogo! Frutas coletadas: 8"](assets/jogo-da-cobrinha-python-terminal-partida.svg)
 
-# 🐍 Jogo da Cobrinha em Python | Exercício de Lógica de Programação
+# 🐍 Jogo da Cobrinha
 
 [English](README.en.md) · **Português (Brasil)**
 
@@ -34,11 +34,11 @@ Este exercício foi estruturado para consolidar conceitos essenciais de algoritm
 
 Para quem está começando, o maior desafio não é a sintaxe, mas a **montagem do raciocínio**. Confira o passo a passo da construção deste jogo:
 
-1. **Modelagem Dinâmica do Corpo:** a cobra não é um objeto único, mas uma **lista de coordenadas** `[[y, x], [y, x]]`. A "cabeça" é sempre o primeiro item (índice `0`), e o restante da lista forma o rastro que chamamos de corpo.
-2. **A Matemática do Movimento:** em vez de "empurrar" cada gomo da cobra, usamos um truque lógico: em cada turno, calculamos e inserimos uma **nova cabeça** na direção escolhida. Se a cobra não comer nada, removemos o último item da lista (a cauda). Essa troca constante cria a ilusão de movimento.
+1. **Modelagem Dinâmica do Corpo:** a cobra não é um objeto único, mas uma **lista de coordenadas** `[[y, x], [y, x]]`. A "cabeça" é sempre o primeiro item (índice `0`), e o restante da lista forma o rastro, o corpo.
+2. **A Matemática do Movimento:** em vez de "empurrar" cada gomo da cobra, o código usa um truque lógico: em cada turno, calcula e insere uma **nova cabeça** na direção escolhida. Se a cobra não comer nada, remove o último item da lista (a cauda). Essa troca constante cria a ilusão de movimento.
 3. **Detecção de Colisões:** o sistema monitora a coordenada da cabeça em tempo real. Se ela for igual aos limites da borda (linha `0` ou `altura - 1`, coluna `0` ou `largura - 1`) ou se coincidir com qualquer coordenada que já exista na lista do corpo, o jogo identifica o impacto e encerra a partida.
-4. **Ecossistema e Alimentação:** utilizamos a biblioteca `random` para sortear posições para a fruta. Quando a cabeça ocupa a mesma posição da fruta, o sistema incrementa a pontuação e **não remove a cauda** naquele turno, resultando no crescimento natural da cobra.
-5. **Prevenção de Movimento Oposto:** para evitar o "suicídio lógico", implementamos uma trava que impede a cobra de virar 180° instantaneamente (ex.: tentar ir para cima quando já está indo para baixo). O comando só é aceito se for uma curva lateral.
+4. **Ecossistema e Alimentação:** o código usa a biblioteca `random` para sortear posições para a fruta. Quando a cabeça ocupa a mesma posição da fruta, o sistema incrementa a pontuação e **não remove a cauda** naquele turno, resultando no crescimento natural da cobra.
+5. **Prevenção de Movimento Oposto:** para evitar o "suicídio lógico", o código tem uma trava que impede a cobra de virar 180° instantaneamente (ex.: tentar ir para cima quando já está indo para baixo). O comando só é aceito se for uma curva lateral.
 6. **O Coração do Jogo (Game Loop):** um loop `while True` coordena o tempo do jogo. Ele limpa a tela, desenha os atores (caracteres `ASCII`), processa a entrada do teclado e aguarda alguns milissegundos antes de repetir tudo, garantindo que o jogo não rode rápido demais para o olho humano.
 7. **Abstração com Funções:** o código é dividido em funções especialistas (como `mover_cobra` e `verificar_colisoes`), facilitando a manutenção e permitindo que você entenda o papel de cada peça no funcionamento global do sistema.
 
