@@ -48,7 +48,7 @@ iniciar_calculadora.sh         # atalho Linux/macOS (uv run main.py)
 ../../CONTRIBUTING.md          # com CODE_OF_CONDUCT.md e SECURITY.md: valem para o repositório inteiro, na raiz
 assets/                        # animação (SVG) de uma sessão real do main.py, no topo do README
 LICENSE                        # licença MIT
-../../.github/   # CI, CodeQL, pip-audit, Dependabot, templates e o script de impessoalidade
+../../.github/   # CI, CodeQL, pip-audit, Dependabot, templates e os scripts da raiz
                  # (scripts/conferir_impessoalidade.py, para o repositório inteiro): ficam na raiz
 ```
 

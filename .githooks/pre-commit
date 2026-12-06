@@ -36,4 +36,11 @@ echo "[pre-commit] impessoalidade..."
 python=$(command -v python3 || command -v python)
 "$python" "$raiz/.github/scripts/conferir_impessoalidade.py"
 
+# Os testes dos scripts da raiz, quando o commit mexe em .github/ (os scripts ou os workflows
+# que eles guardam).
+if git diff --cached --name-only | grep -q '^\.github/'; then
+    echo "[pre-commit] scripts do repositorio: pytest..."
+    (cd "$raiz" && uvx --exclude-newer "7 days" pytest -q -p no:cacheprovider .github/scripts)
+fi
+
 echo "[pre-commit] OK."

@@ -1,7 +1,8 @@
 # Pipeline de CI (GitHub Actions) do repositorio. O job `qualidade` espelha o portao de
 # qualidade local dos mini projetos (ruff -> black --check -> mypy -> pytest) para que um
 # check verde no PR signifique o mesmo que um clone limpo passando, com um job por projeto
-# x versao do Python. O job `impessoalidade` confere o repositorio inteiro de uma vez.
+# x versao do Python. O job `impessoalidade` confere o repositorio inteiro de uma vez, e o
+# job `scripts` roda os testes dos scripts do repositorio (.github/scripts/).
 #
 # Cada projeto de mini_projetos/ e um projeto uv independente (pyproject.toml e uv.lock
 # proprios); por isso os comandos rodam dentro da pasta dele.
@@ -106,6 +107,25 @@ jobs:
       - name: Confere nome do mantenedor e skills pessoais
         run: python3 .github/scripts/conferir_impessoalidade.py
 
+  # Os testes dos scripts da raiz (.github/scripts/), que nao pertencem a nenhum mini
+  # projeto: o pytest vem pelo uvx, com o mesmo cooldown de 7 dias das dependencias, sem
+  # pyproject.toml na raiz.
+  scripts:
+    name: Scripts do repositorio
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout do repositorio
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Instala o uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+
+      - name: Pytest (scripts do repositorio)
+        run: uvx --exclude-newer "7 days" pytest -q -p no:cacheprovider .github/scripts
+
   # Check unico exigido pelo ruleset: resume os jobs num nome estavel, para que trocar uma
   # versao do Python ou acrescentar um projeto nao quebre a regra. O `always()` e
   # obrigatorio: sem ele, uma falha num dos jobs pula este, e job pulado conta como
@@ -113,12 +133,15 @@ jobs:
   ci-concluida:
     name: CI concluída
     if: always()
-    needs: [qualidade, impessoalidade]
+    needs: [qualidade, impessoalidade, scripts]
     runs-on: ubuntu-26.04
     timeout-minutes: 5
     steps:
-      - name: Confere o resultado da matriz e da impessoalidade
+      - name: Confere o resultado da matriz, da impessoalidade e dos scripts
         env:
           QUALIDADE: ${{ needs.qualidade.result }}
           IMPESSOALIDADE: ${{ needs.impessoalidade.result }}
-        run: test "$QUALIDADE" = "success" && test "$IMPESSOALIDADE" = "success"
+          SCRIPTS: ${{ needs.scripts.result }}
+        run: |
+          test "$QUALIDADE" = "success" && test "$IMPESSOALIDADE" = "success" \
+            && test "$SCRIPTS" = "success"

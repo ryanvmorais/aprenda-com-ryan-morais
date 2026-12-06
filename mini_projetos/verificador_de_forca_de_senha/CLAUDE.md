@@ -66,7 +66,7 @@ uv.lock               # lock do grupo dev — nunca editar à mão
 assets/               # verificador-de-forca-de-senha-python-terminal-sessao.svg: animação de uma sessão no topo do README
 LICENSE               # licença MIT, com a origem e os avisos de copyright da lista de senhas comuns
 ../../CONTRIBUTING.md # com CODE_OF_CONDUCT.md e SECURITY.md: valem para o repositório inteiro, na raiz
-../../.github/   # CI, CodeQL, pip-audit, Dependabot, templates e o script de impessoalidade
+../../.github/   # CI, CodeQL, pip-audit, Dependabot, templates e os scripts da raiz
                  # (scripts/conferir_impessoalidade.py, para o repositório inteiro): ficam na raiz
 ```
 
