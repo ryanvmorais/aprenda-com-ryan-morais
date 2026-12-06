@@ -25,13 +25,15 @@ main.py  ──►  biblioteca padrão do Python (os, random, sys)
 A única linguagem do projeto. 3.12 é o piso (`requires-python`): já tem a
 sintaxe moderna de tipos (`X | None`, `list[X]`) usada no código.
 
-**Por que esta:** o projeto é puramente didático (lógica, matrizes, POO) —
+**Por que este:** o projeto é puramente didático (lógica, matrizes, POO) —
 qualquer linguagem serviria, mas Python tem a sintaxe mais direta para quem
 está aprendendo esses conceitos por trás de um jogo de terminal.
 
 **Estudar:** classes e `self`, matriz como lista de listas (`tabuleiro[i][j]`),
 `random.choice`, type hints modernos (`list[list[str]]`),
 `if __name__ == "__main__"`.
+
+**Docs:** <https://docs.python.org/3/>
 
 ### uv
 
@@ -40,7 +42,7 @@ Ruff). Substitui `pip` + `venv` manual. `uv sync` instala o grupo de
 desenvolvimento a partir do `uv.lock`; `uv run <comando>` executa dentro do
 ambiente sem precisar ativá-lo.
 
-**Por que esta:** o projeto não tem dependência de runtime (só stdlib), mas as
+**Por que este:** o projeto não tem dependência de runtime (só stdlib), mas as
 ferramentas de qualidade (ruff, black, mypy, pytest) precisam de um ambiente
 isolado e reprodutível. `uv` é uma ordem de magnitude mais rápido que
 `pip`/`venv`, usa o `pyproject.toml` padrão (PEP 621) e gera um lockfile real
@@ -52,6 +54,8 @@ a diferença entre `[project.dependencies]` (runtime, vazio aqui) e
 
 ---
 
+**Docs:** <https://docs.astral.sh/uv/>
+
 ## Ferramentas de qualidade
 
 ### Ruff
@@ -60,7 +64,7 @@ O linter — substitui Flake8 + isort + pyupgrade num binário só, quase
 instantâneo. Aqui verifica erros óbvios (`F`), estilo `pycodestyle` (`E`/`W`),
 ordena imports (`I`) e sugere sintaxe moderna (`UP`).
 
-**Por que esta:** é um dos linters Python mais usados hoje; um só
+**Por que este:** é um dos linters Python mais usados hoje; um só
 comando (`ruff check .`) substitui o que antes precisava de 3-4 ferramentas
 separadas.
 
@@ -68,16 +72,20 @@ separadas.
 for seguro), a tabela `select` no `pyproject.toml` (cada letra é uma família
 de regra).
 
+**Docs:** <https://docs.astral.sh/ruff/>
+
 ### Black
 
 O formatador — sem configuração para discutir (mesma filosofia do `gofmt`).
 Reescreve o arquivo no estilo canônico do Black; ninguém revisa espaçamento em
 code review.
 
-**Por que esta:** padrão de-facto do ecossistema Python; usado em larga escala.
+**Por que este:** padrão de-facto do ecossistema Python; usado em larga escala.
 
 **Estudar:** `uv run black .` (reformata), `uv run black --check .` (só
 verifica, usado no CI).
+
+**Docs:** <https://black.readthedocs.io/>
 
 ### Mypy
 
@@ -85,12 +93,14 @@ O verificador de tipos estáticos, em modo `strict`. Lê as anotações de tipo
 (`-> None`, `list[list[str]]`) e garante que elas sejam consistentes antes
 mesmo de rodar o código.
 
-**Por que esta:** o projeto é pequeno, mas tipar tudo desde o início é uma boa
+**Por que este:** o projeto é pequeno, mas tipar tudo desde o início é uma boa
 prática — evita o hábito de "só ligo o mypy quando o projeto crescer" (nunca
 liga).
 
 **Estudar:** sintaxe `list[X]` (não `List`), `-> None` explícito em método que
 não retorna nada, `uv run mypy`.
+
+**Docs:** <https://mypy.readthedocs.io/>
 
 ### pytest
 
@@ -98,7 +108,7 @@ O executor de testes. `tests/test_main.py` cobre a lógica do jogo
 (`verificar_vitoria_ou_empate`, validação de entrada, sorteio da máquina) sem
 depender de um terminal real.
 
-**Por que esta:** padrão de-facto de testes em Python; a fixture
+**Por que este:** padrão de-facto de testes em Python; a fixture
 `monkeypatch` (nativa do pytest) é o que permite simular `input()` e
 `random.choice` sem I/O real — essencial para testar um jogo de terminal.
 
@@ -108,6 +118,8 @@ linhas/colunas/diagonais sem repetir código), `monkeypatch.setattr`
 que foi impresso no terminal).
 
 ---
+
+**Docs:** <https://docs.pytest.org/>
 
 ## Peças menores
 

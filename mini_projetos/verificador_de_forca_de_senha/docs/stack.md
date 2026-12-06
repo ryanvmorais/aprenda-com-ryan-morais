@@ -30,7 +30,7 @@ A única linguagem do projeto. 3.12 é o piso (`requires-python`): já tem a
 sintaxe moderna de tipos (`X | None`, `list[str]`) e a instrução `type`
 (PEP 695), usada no apelido `Leitor`.
 
-**Por que esta:** o projeto é puramente didático (regras, uma conta, laço de
+**Por que este:** o projeto é puramente didático (regras, uma conta, laço de
 menu) — qualquer linguagem serviria, mas Python traz na biblioteca padrão a
 leitura sem eco (`getpass`), as expressões regulares (`re`), os alfabetos
 prontos (`string`) e o logaritmo (`math.log2`), e cada regra de tipo de
@@ -45,6 +45,8 @@ operador `in` entre strings, o fatiamento `[::-1]`, `getpass.getpass`,
 `enumerate(..., start=1)`, funções como parâmetro (`Callable`), a instrução
 `type`, `if __name__ == "__main__"`.
 
+**Docs:** <https://docs.python.org/3/>
+
 ### uv
 
 O gerenciador de pacotes e ambientes virtuais do Python (da Astral, o time do
@@ -52,7 +54,7 @@ Ruff). Substitui `pip` + `venv` manual. `uv sync` instala o grupo de
 desenvolvimento a partir do `uv.lock`; `uv run <comando>` executa dentro do
 ambiente sem precisar ativá-lo.
 
-**Por que esta:** o projeto não tem dependência de runtime (só stdlib), mas as
+**Por que este:** o projeto não tem dependência de runtime (só stdlib), mas as
 ferramentas de qualidade (ruff, black, mypy, pytest) precisam de um ambiente
 isolado e reprodutível. `uv` é uma ordem de magnitude mais rápido que
 `pip`/`venv`, usa o `pyproject.toml` padrão (PEP 621) e gera um lockfile real
@@ -64,6 +66,8 @@ a diferença entre `[project.dependencies]` (runtime, vazio aqui) e
 
 ---
 
+**Docs:** <https://docs.astral.sh/uv/>
+
 ## Ferramentas de qualidade
 
 ### Ruff
@@ -72,7 +76,7 @@ O linter — substitui Flake8 + isort + pyupgrade num binário só, quase
 instantâneo. Aqui verifica erros óbvios (`F`), estilo `pycodestyle` (`E`/`W`),
 ordena imports (`I`) e sugere sintaxe moderna (`UP`).
 
-**Por que esta:** é um dos linters Python mais usados hoje; um só
+**Por que este:** é um dos linters Python mais usados hoje; um só
 comando (`ruff check .`) substitui o que antes precisava de 3-4 ferramentas
 separadas.
 
@@ -80,16 +84,20 @@ separadas.
 for seguro), a tabela `select` no `pyproject.toml` (cada letra é uma família
 de regra).
 
+**Docs:** <https://docs.astral.sh/ruff/>
+
 ### Black
 
 O formatador — sem configuração para discutir (mesma filosofia do `gofmt`).
 Reescreve o arquivo no estilo canônico do Black; ninguém revisa espaçamento em
 code review.
 
-**Por que esta:** padrão de-facto do ecossistema Python; usado em larga escala.
+**Por que este:** padrão de-facto do ecossistema Python; usado em larga escala.
 
 **Estudar:** `uv run black .` (reformata), `uv run black --check .` (só
 verifica, usado no CI).
+
+**Docs:** <https://black.readthedocs.io/>
 
 ### Mypy
 
@@ -99,13 +107,15 @@ antes mesmo de rodar o código. Aqui ele também confere os dois leitores: o
 `input` e o `getpass.getpass` precisam caber no mesmo `Leitor`, e cada campo
 da `Analise` tem o tipo conferido, o que um `dict` comum não daria.
 
-**Por que esta:** o projeto é pequeno, mas tipar tudo desde o início é uma boa
+**Por que este:** o projeto é pequeno, mas tipar tudo desde o início é uma boa
 prática — evita o hábito de "só ligo o mypy quando o projeto crescer" (nunca
 liga).
 
 **Estudar:** sintaxe `X | None` / `list[X]` (não `Optional`/`List`),
 `collections.abc.Callable`, `typing.NamedTuple`, `-> None` explícito em função
 que não retorna nada, `uv run mypy`.
+
+**Docs:** <https://mypy.readthedocs.io/>
 
 ### pytest
 
@@ -117,7 +127,7 @@ as notas de 0 a 4, a largura das linhas, o menu e a saída por Ctrl+C) sem
 depender de um terminal real. `tests/test_readme_en.py` confere que o
 `README.en.md` segue a estrutura do `README.md`.
 
-**Por que esta:** padrão de-facto de testes em Python. Como o menu e a senha
+**Por que este:** padrão de-facto de testes em Python. Como o menu e a senha
 entram por parâmetro, os testes passam dois leitores falsos, sem `monkeypatch`
 em `input` ou `getpass`. As funções puras se testam chamando-as com um valor.
 O único `monkeypatch` da suíte troca a limpeza de tela, para os testes não
@@ -134,6 +144,8 @@ que um arquivo não mudou), o módulo `ast` (ler código sem executá-lo),
 
 ---
 
+**Docs:** <https://docs.pytest.org/>
+
 ## Automação no GitHub
 
 Tudo roda em `ubuntu-26.04` (rótulo fixo, nunca `ubuntu-latest`) e as Actions
@@ -147,11 +159,13 @@ Roda o mesmo portão que você roda local — `ruff` → `black --check` → `my
 piso), 3.14 e 3.15. Um check verde no PR significa o mesmo que um clone limpo
 passando.
 
-**Por que esta:** o repositório já está no GitHub e o CI é grátis para repo
+**Por que este:** o repositório já está no GitHub e o CI é grátis para repo
 público; a matriz testa o piso de verdade, em vez de só declarar `>=3.12`.
 
 **Estudar:** `on:` (gatilhos), `strategy.matrix`, `permissions: contents: read`
 (o mínimo necessário), fixar `uses:` por SHA.
+
+**Docs:** <https://docs.github.com/actions>
 
 ### CodeQL
 
@@ -159,7 +173,7 @@ Análise estática de segurança (code scanning) do código Python, em push/PR n
 `main` e uma vez por semana (domingo) para pegar consultas novas sem mudança no
 repositório.
 
-**Por que esta:** é o scanner nativo do GitHub e grátis para repo público. Roda
+**Por que este:** é o scanner nativo do GitHub e grátis para repo público. Roda
 como workflow do repositório, não como o "default setup", porque o default usa
 um rótulo de runner que o repo não controla e seus runs não podem ser
 re-executados.
@@ -167,17 +181,21 @@ re-executados.
 **Estudar:** `github/codeql-action` (`init` + `analyze`), `build-mode: none`
 (Python não precisa de build), a aba Security → Code scanning.
 
+**Docs:** <https://codeql.github.com/docs/>
+
 ### Dependabot
 
 Abre PRs de atualização de `uv` e de `github-actions` aos domingos, um PR
 agrupado por ecossistema (minor e patch juntos; major em PR próprio). Uma versão
 nova espera 7 dias (`cooldown`) antes de virar PR.
 
-**Por que esta:** é integrado ao GitHub e entende o `uv.lock`. O cooldown evita
+**Por que este:** é integrado ao GitHub e entende o `uv.lock`. O cooldown evita
 adotar uma release que quebrou no dia da publicação.
 
 **Estudar:** `../../.github/dependabot.yml` (`groups`, `cooldown`, `schedule`), e como
 revisar um PR de bump (changelog, CI verde).
+
+**Docs:** <https://docs.github.com/code-security/dependabot>
 
 ### pip-audit (semanal)
 
@@ -185,7 +203,7 @@ Toda segunda, 09:00 de São Paulo, exporta o `uv.lock` e procura CVEs conhecidas
 nas dependências travadas. Run vermelho = vulnerabilidade de severidade alta,
 crítica ou desconhecida no lock (baixa e moderada saem no log).
 
-**Por que esta:** o CI só roda em PR e o Dependabot nem sempre abre PR de
+**Por que este:** o CI só roda em PR e o Dependabot nem sempre abre PR de
 correção; sem esta auditoria, uma CVE nova passaria despercebida até o PR
 seguinte. Roda via `uvx`, sem ser dependência do projeto.
 
@@ -193,6 +211,8 @@ seguinte. Roda via `uvx`, sem ser dependência do projeto.
 instalar), `--no-deps` (auditar exatamente o conjunto travado).
 
 ---
+
+**Docs:** <https://github.com/pypa/pip-audit>
 
 ## Peças menores
 
