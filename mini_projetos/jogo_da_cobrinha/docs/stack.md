@@ -12,7 +12,7 @@ O projeto é um único programa: um jogo de terminal desenhado com `curses`,
 com uma dependência de runtime real (`windows-curses`, só no Windows) e um
 grupo de ferramentas de qualidade por fora.
 
-```
+```text
 main.py  ──►  curses (stdlib no Linux/macOS; windows-curses no Windows)
          ──►  random, time, sys (biblioteca padrão)
 ```

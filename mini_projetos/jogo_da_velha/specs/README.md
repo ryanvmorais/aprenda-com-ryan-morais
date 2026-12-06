@@ -31,7 +31,7 @@ o fluxo de toda spec deste projeto.
 
 ## Workflow
 
-```
+```text
 requirements.md (rascunho) --[aprovação]--> (aprovado)
         |
         v

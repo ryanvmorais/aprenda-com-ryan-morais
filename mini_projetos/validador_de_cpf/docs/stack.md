@@ -13,7 +13,7 @@ runtime (só a biblioteca padrão do Python), com um grupo de ferramentas de
 qualidade por fora. Nada sobrevive entre uma execução e outra: o programa não
 grava arquivo nem usa rede, e o CPF digitado só existe na tela.
 
-```
+```text
 main.py  ──►  biblioteca padrão do Python (random, os, sys, typing,
               collections.abc)
 ```

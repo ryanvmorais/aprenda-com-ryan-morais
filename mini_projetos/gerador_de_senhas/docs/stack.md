@@ -14,7 +14,7 @@ qualidade por fora. Nada sobrevive entre uma execução e outra: o programa não
 grava arquivo nem usa rede, o único arquivo que ele lê é a lista de palavras, e
 a senha gerada só existe na tela.
 
-```
+```text
 main.py  ──►  biblioteca padrão do Python (secrets, random, string, math,
    │          pathlib, os, sys, collections.abc)
    └──►  palavras.txt (lista portuguesa do BIP-39, lida uma vez)

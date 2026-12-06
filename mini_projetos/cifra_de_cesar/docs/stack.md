@@ -15,7 +15,7 @@ lê nem grava arquivo e não usa rede, e o texto digitado só existe na memória
 enquanto a opção roda. A tabela de frequência das letras fica no próprio
 `main.py`.
 
-```
+```text
 main.py  ──►  biblioteca padrão do Python (string, unicodedata,
               collections, collections.abc, os, sys)
 ```

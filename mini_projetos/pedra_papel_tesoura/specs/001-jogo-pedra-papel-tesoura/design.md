@@ -23,7 +23,7 @@ Não há camadas (persistência, rede, UI gráfica) — é intencional: o projet
 
 ## Layout de módulos
 
-```
+```text
 main.py            # classe do jogo + função main() (ponto de entrada)
 tests/test_main.py # suíte pytest
 ```

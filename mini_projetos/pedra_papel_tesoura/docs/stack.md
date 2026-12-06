@@ -12,7 +12,7 @@ O projeto é um único programa: um script de terminal, sem dependências de
 runtime (só a biblioteca padrão do Python), com um grupo de ferramentas de
 qualidade por fora.
 
-```
+```text
 main.py  ──►  biblioteca padrão do Python (random, os, sys)
 ```
 

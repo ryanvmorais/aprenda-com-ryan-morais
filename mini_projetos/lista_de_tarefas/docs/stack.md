@@ -13,7 +13,7 @@ runtime (só a biblioteca padrão do Python), com um grupo de ferramentas de
 qualidade por fora. O único estado que sobrevive entre uma execução e outra é
 o `tarefas.json`, ao lado do `main.py`.
 
-```
+```text
 main.py  ──►  biblioteca padrão do Python (json, pathlib, datetime, os, sys, typing,
    │          collections.abc)
    └──►  tarefas.json (UTF-8, fora do Git)

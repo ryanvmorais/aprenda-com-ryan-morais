@@ -14,7 +14,7 @@ qualidade por fora. Nada sobrevive entre uma execução e outra: o programa não
 grava arquivo nem usa rede, o único arquivo que ele lê é a lista de senhas
 comuns, e a senha digitada só existe na memória durante a verificação.
 
-```
+```text
 main.py  ──►  biblioteca padrão do Python (getpass, re, string, math,
    │          pathlib, os, sys, collections.abc, typing)
    └──►  senhas_comuns.txt (lista portuguesa do SecLists, lida uma vez)
