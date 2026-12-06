@@ -33,7 +33,7 @@ está aprendendo esses conceitos por trás de um jogo de terminal.
 `random.choice`, type hints modernos (`list[list[str]]`),
 `if __name__ == "__main__"`.
 
-**Docs:** <https://docs.python.org/3/>
+**Docs:** [documentação do Python](https://docs.python.org/3/)
 
 ### uv
 
@@ -54,7 +54,7 @@ a diferença entre `[project.dependencies]` (runtime, vazio aqui) e
 
 ---
 
-**Docs:** <https://docs.astral.sh/uv/>
+**Docs:** [documentação do uv](https://docs.astral.sh/uv/)
 
 ## Ferramentas de qualidade
 
@@ -72,7 +72,7 @@ separadas.
 for seguro), a tabela `select` no `pyproject.toml` (cada letra é uma família
 de regra).
 
-**Docs:** <https://docs.astral.sh/ruff/>
+**Docs:** [documentação do Ruff](https://docs.astral.sh/ruff/)
 
 ### Black
 
@@ -85,7 +85,7 @@ code review.
 **Estudar:** `uv run black .` (reformata), `uv run black --check .` (só
 verifica, usado no CI).
 
-**Docs:** <https://black.readthedocs.io/>
+**Docs:** [documentação do Black](https://black.readthedocs.io/)
 
 ### Mypy
 
@@ -100,7 +100,7 @@ liga).
 **Estudar:** sintaxe `list[X]` (não `List`), `-> None` explícito em método que
 não retorna nada, `uv run mypy`.
 
-**Docs:** <https://mypy.readthedocs.io/>
+**Docs:** [documentação do mypy](https://mypy.readthedocs.io/)
 
 ### pytest
 
@@ -119,7 +119,7 @@ que foi impresso no terminal).
 
 ---
 
-**Docs:** <https://docs.pytest.org/>
+**Docs:** [documentação do pytest](https://docs.pytest.org/)
 
 ## Peças menores
 

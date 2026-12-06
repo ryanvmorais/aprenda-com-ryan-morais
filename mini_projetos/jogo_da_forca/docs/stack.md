@@ -39,7 +39,7 @@ conjunto, `unicodedata.normalize("NFD", ...)` com `unicodedata.combining`,
 `random.choice`, `while` com condição de parada, `typing.NamedTuple`, funções
 como parâmetro (`Callable`), a instrução `type`, `if __name__ == "__main__"`.
 
-**Docs:** <https://docs.python.org/3/>
+**Docs:** [documentação do Python](https://docs.python.org/3/)
 
 ### uv
 
@@ -60,7 +60,7 @@ a diferença entre `[project.dependencies]` (runtime, vazio aqui) e
 
 ---
 
-**Docs:** <https://docs.astral.sh/uv/>
+**Docs:** [documentação do uv](https://docs.astral.sh/uv/)
 
 ## Ferramentas de qualidade
 
@@ -78,7 +78,7 @@ separadas.
 for seguro), a tabela `select` no `pyproject.toml` (cada letra é uma família
 de regra).
 
-**Docs:** <https://docs.astral.sh/ruff/>
+**Docs:** [documentação do Ruff](https://docs.astral.sh/ruff/)
 
 ### Black
 
@@ -91,7 +91,7 @@ code review.
 **Estudar:** `uv run black .` (reformata), `uv run black --check .` (só
 verifica, usado no CI).
 
-**Docs:** <https://black.readthedocs.io/>
+**Docs:** [documentação do Black](https://black.readthedocs.io/)
 
 ### Mypy
 
@@ -106,7 +106,7 @@ liga).
 **Estudar:** sintaxe `X | None` / `list[X]` (não `Optional`/`List`),
 `-> None` explícito em método que não retorna nada, `uv run mypy`.
 
-**Docs:** <https://mypy.readthedocs.io/>
+**Docs:** [documentação do mypy](https://mypy.readthedocs.io/)
 
 ### pytest
 
@@ -128,7 +128,7 @@ no terminal), `pytest.raises`.
 
 ---
 
-**Docs:** <https://docs.pytest.org/>
+**Docs:** [documentação do pytest](https://docs.pytest.org/)
 
 ## Automação no GitHub
 
@@ -149,7 +149,7 @@ público; a matriz testa o piso de verdade, em vez de só declarar `>=3.12`.
 **Estudar:** `on:` (gatilhos), `strategy.matrix`, `permissions: contents: read`
 (o mínimo necessário), fixar `uses:` por SHA.
 
-**Docs:** <https://docs.github.com/actions>
+**Docs:** [documentação do GitHub Actions](https://docs.github.com/actions)
 
 ### CodeQL
 
@@ -165,7 +165,7 @@ re-executados.
 **Estudar:** `github/codeql-action` (`init` + `analyze`), `build-mode: none`
 (Python não precisa de build), a aba Security → Code scanning.
 
-**Docs:** <https://codeql.github.com/docs/>
+**Docs:** [documentação do CodeQL](https://codeql.github.com/docs/)
 
 ### Dependabot
 
@@ -179,7 +179,7 @@ adotar uma release que quebrou no dia da publicação.
 **Estudar:** `../../.github/dependabot.yml` (`groups`, `cooldown`, `schedule`), e como
 revisar um PR de bump (changelog, CI verde).
 
-**Docs:** <https://docs.github.com/code-security/dependabot>
+**Docs:** [documentação do Dependabot](https://docs.github.com/code-security/dependabot)
 
 ### pip-audit (semanal)
 
@@ -196,7 +196,7 @@ instalar), `--no-deps` (auditar exatamente o conjunto travado).
 
 ---
 
-**Docs:** <https://github.com/pypa/pip-audit>
+**Docs:** [repositório do pip-audit](https://github.com/pypa/pip-audit)
 
 ## Peças menores
 

@@ -34,7 +34,7 @@ trás de um jogo de terminal.
 **Estudar:** `list.insert`/`list.pop`, type hints modernos (`int | None`,
 `list[list[int]]`), `if __name__ == "__main__"`.
 
-**Docs:** <https://docs.python.org/3/>
+**Docs:** [documentação do Python](https://docs.python.org/3/)
 
 ### uv
 
@@ -55,7 +55,7 @@ sintaxe de marcador de ambiente (`; sys_platform == 'win32'`) no
 
 ---
 
-**Docs:** <https://docs.astral.sh/uv/>
+**Docs:** [documentação do uv](https://docs.astral.sh/uv/)
 
 ## Interface de terminal
 
@@ -80,7 +80,8 @@ as constantes `curses.KEY_*`.
 
 ---
 
-**Docs:** <https://docs.python.org/3/library/curses.html> e <https://github.com/zephyrproject-rtos/windows-curses>
+**Docs:** [documentação do curses](https://docs.python.org/3/library/curses.html) e
+[repositório do windows-curses](https://github.com/zephyrproject-rtos/windows-curses)
 
 ## Ferramentas de qualidade
 
@@ -98,7 +99,7 @@ ferramentas separadas.
 que for seguro), a tabela `select` no `pyproject.toml` (cada letra é uma
 família de regra).
 
-**Docs:** <https://docs.astral.sh/ruff/>
+**Docs:** [documentação do Ruff](https://docs.astral.sh/ruff/)
 
 ### Black
 
@@ -111,7 +112,7 @@ espaçamento em code review.
 **Estudar:** `uv run black .` (reformata), `uv run black --check .` (só
 verifica, usado no CI).
 
-**Docs:** <https://black.readthedocs.io/>
+**Docs:** [documentação do Black](https://black.readthedocs.io/)
 
 ### Mypy
 
@@ -127,7 +128,7 @@ normalmente.
 **Estudar:** sintaxe `X | None` / `list[X]` (não `Optional`/`List`),
 `-> None` explícito em função que não retorna nada, `uv run mypy`.
 
-**Docs:** <https://mypy.readthedocs.io/>
+**Docs:** [documentação do mypy](https://mypy.readthedocs.io/)
 
 ### pytest
 
@@ -149,7 +150,7 @@ do curses assumir a tela).
 
 ---
 
-**Docs:** <https://docs.pytest.org/>
+**Docs:** [documentação do pytest](https://docs.pytest.org/)
 
 ## Automação (GitHub)
 
@@ -171,7 +172,7 @@ movida depois de publicada e o SHA não.
 **Estudar:** `../../.github/workflows/ci.yml`, `strategy.matrix`, `uses:` com SHA
 fixo, `runs-on: ubuntu-26.04` (rótulo fixo, nunca `ubuntu-latest`).
 
-**Docs:** <https://docs.github.com/actions>
+**Docs:** [documentação do GitHub Actions](https://docs.github.com/actions)
 
 ### CodeQL
 
@@ -185,7 +186,7 @@ re-executado.
 **Estudar:** `../../.github/workflows/codeql.yml`, a aba Security → Code scanning
 do repositório.
 
-**Docs:** <https://codeql.github.com/docs/>
+**Docs:** [documentação do CodeQL](https://codeql.github.com/docs/)
 
 ### pip-audit
 
@@ -199,7 +200,7 @@ Run vermelho = vulnerabilidade de severidade alta, crítica ou desconhecida no l
 **Estudar:** `../../.github/workflows/pip-audit.yml`, `uv export` (gera a lista que
 o `pip-audit` lê).
 
-**Docs:** <https://github.com/pypa/pip-audit>
+**Docs:** [repositório do pip-audit](https://github.com/pypa/pip-audit)
 
 ### Dependabot
 
@@ -216,7 +217,7 @@ num PR só), `cooldown`.
 
 ---
 
-**Docs:** <https://docs.github.com/code-security/dependabot>
+**Docs:** [documentação do Dependabot](https://docs.github.com/code-security/dependabot)
 
 ## Peças menores
 
