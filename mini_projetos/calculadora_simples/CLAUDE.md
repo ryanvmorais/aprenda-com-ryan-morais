@@ -28,29 +28,20 @@ uv run pytest tests/test_main.py::test_realizar_calculo_divisao_por_zero_levanta
 
 ## Arquitetura
 
-```
-main.py                       # único módulo de produção
-  limpar_tela()                # detecta o SO (os.name) e roda cls/clear
-  exibir_menu(lista_nomes)     # imprime o menu numerado
-  operacoes                    # dict símbolo -> nome; fonte única de verdade
-  realizar_calculo(...)        # motor de cálculo puro; levanta exceção no erro
-  calculadora()                # loop principal (I/O, validação, replay/saída)
-tests/test_main.py             # suíte pytest (ver "Qualidade e automação")
-tests/test_readme_en.py        # confere que README.en.md segue a estrutura do README.md
-README.en.md                   # versão em inglês do README (mesmas seções, mesma ordem)
-pyproject.toml                 # manifesto uv (deps de dev, ruff/black/mypy/pytest)
-uv.lock                        # lockfile — commitado
-docs/stack.md                  # mapa da stack: o que é, por que, o que estudar
-specs/001-calculadora-simples/ # spec por engenharia reversa do comportamento atual
-iniciar_calculadora.bat        # atalho Windows (uv run main.py)
-iniciar_calculadora.sh         # atalho Linux/macOS (uv run main.py)
-../../.gitattributes           # LF fixo nos atalhos .sh e CRLF nos .bat; vale para o repositório inteiro, na raiz
-../../CONTRIBUTING.md          # com CODE_OF_CONDUCT.md e SECURITY.md: valem para o repositório inteiro, na raiz
-assets/                        # animação (SVG) de uma sessão real do main.py, no topo do README
-LICENSE                        # licença MIT
-../../.github/   # CI, CodeQL, pip-audit, Dependabot, templates e os scripts da raiz
-                 # (scripts/conferir_impessoalidade.py, para o repositório inteiro): ficam na raiz
-```
+O programa inteiro está em `main.py`: o único módulo de produção: `limpar_tela`,
+`exibir_menu`, o dicionário `operacoes`, `realizar_calculo` (o motor puro, que
+levanta exceção no erro) e `calculadora()`, o loop principal. A suíte fica em
+`tests/test_main.py`, e o `tests/test_readme_en.py` confere que o `README.en.md`
+segue as seções do `README.md`, na mesma ordem. Os atalhos
+`iniciar_calculadora.bat` (Windows) e `iniciar_calculadora.sh` (Linux e macOS)
+rodam `uv run main.py` (sem o uv, param com o aviso de como instalá-lo); a
+animação do topo do README fica em `assets/`. O `uv.lock` trava o grupo de
+desenvolvimento e nunca se edita à mão.
+
+O que vale para o repositório inteiro fica na raiz, não aqui: o `.gitattributes`
+(LF em tudo e CRLF nos `.bat`), o `CONTRIBUTING.md`, o `CODE_OF_CONDUCT.md`, o
+`SECURITY.md` e o `.github/` (CI, CodeQL, pip-audit, Dependabot, templates e o
+`scripts/conferir_impessoalidade.py`).
 
 `operacoes` é a peça central: menu e motor de cálculo leem do mesmo
 dicionário, então adicionar uma operação nova (ex.: `%`, `√` — sugerido como

@@ -39,27 +39,18 @@ uv lock --upgrade-package <pacote>
 
 ## Arquitetura
 
-```
-main.py              # classe JogoDaVelha + função main() (ponto de entrada)
-tests/test_main.py   # suíte pytest (29 casos)
-tests/test_readme_en.py # confere que README.en.md segue a estrutura do README.md
-README.en.md         # versão em inglês do README (mesmas seções, mesma ordem)
-tests/__init__.py    # torna tests/ um pacote (vazio)
-docs/stack.md         # o que cada peça da stack faz e por quê
-assets/               # animação (SVG) de uma partida real do main.py, no topo do README
-specs/                # spec-driven development (ver specs/README.md)
-  001-jogo-da-velha/
-iniciar_jogo.bat      # atalho Windows: uv run main.py (fallback: python main.py)
-iniciar_jogo.sh       # atalho Linux/macOS: uv run main.py (fallback: python3 main.py)
-pyproject.toml        # gerenciado por uv — sem deps de runtime, grupo dev com
-                       # ruff/black/mypy/pytest
-uv.lock               # lock do grupo dev — nunca editar à mão
-../../.gitattributes  # LF fixo nos atalhos .sh e CRLF nos .bat; vale para o repositório inteiro, na raiz
-LICENSE               # MIT
-../../CONTRIBUTING.md # com CODE_OF_CONDUCT.md e SECURITY.md: valem para o repositório inteiro, na raiz
-../../.github/   # CI, CodeQL, pip-audit, Dependabot, templates e os scripts da raiz
-                 # (scripts/conferir_impessoalidade.py, para o repositório inteiro): ficam na raiz
-```
+O programa inteiro está em `main.py`: a classe `JogoDaVelha` e a função
+`main()`, ponto de entrada. A suíte fica em `tests/test_main.py`, e o
+`tests/test_readme_en.py` confere que o `README.en.md` segue as seções do
+`README.md`, na mesma ordem. Os atalhos `iniciar_jogo.bat` (Windows) e
+`iniciar_jogo.sh` (Linux e macOS) rodam `uv run main.py` (sem o uv, caem no
+Python do sistema); a animação do topo do README fica em `assets/`. O `uv.lock`
+trava o grupo de desenvolvimento e nunca se edita à mão.
+
+O que vale para o repositório inteiro fica na raiz, não aqui: o `.gitattributes`
+(LF em tudo e CRLF nos `.bat`), o `CONTRIBUTING.md`, o `CODE_OF_CONDUCT.md`, o
+`SECURITY.md` e o `.github/` (CI, CodeQL, pip-audit, Dependabot, templates e o
+`scripts/conferir_impessoalidade.py`).
 
 ### `JogoDaVelha` (em `main.py`)
 

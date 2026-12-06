@@ -47,28 +47,19 @@ uv lock --upgrade-package <pacote>
 
 ## Arquitetura
 
-```
-main.py               # funções do programa + main() (ponto de entrada)
-senhas_comuns.txt     # as 150 senhas da lista portuguesa do SecLists — cópia exata, nunca editar
-tests/test_main.py    # suíte pytest (169 casos)
-tests/test_readme_en.py # confere que README.en.md segue a estrutura do README.md
-README.en.md          # versão em inglês do README (mesmas seções, mesma ordem)
-tests/__init__.py     # torna tests/ um pacote (vazio)
-docs/stack.md         # o que cada peça da stack faz e por quê
-specs/                # spec-driven development (ver specs/README.md)
-  001-verificador-de-forca-de-senha/
-iniciar_verificador.bat # atalho Windows: uv run main.py (fallback: python main.py)
-iniciar_verificador.sh  # atalho Linux/macOS: uv run main.py (fallback: python3 main.py)
-pyproject.toml        # gerenciado por uv — sem deps de runtime, grupo dev com
-                       # ruff/black/mypy/pytest
-uv.lock               # lock do grupo dev — nunca editar à mão
-../../.gitattributes  # LF em tudo (o senhas_comuns.txt inclusive) e CRLF nos .bat; vale para o repositório inteiro, na raiz
-assets/               # verificador-de-forca-de-senha-python-terminal-sessao.svg: animação de uma sessão no topo do README
-LICENSE               # licença MIT, com a origem e os avisos de copyright da lista de senhas comuns
-../../CONTRIBUTING.md # com CODE_OF_CONDUCT.md e SECURITY.md: valem para o repositório inteiro, na raiz
-../../.github/   # CI, CodeQL, pip-audit, Dependabot, templates e os scripts da raiz
-                 # (scripts/conferir_impessoalidade.py, para o repositório inteiro): ficam na raiz
-```
+O programa inteiro está em `main.py`: as funções do programa e o `main()`, ponto
+de entrada. A suíte fica em `tests/test_main.py`, e o `tests/test_readme_en.py`
+confere que o `README.en.md` segue as seções do `README.md`, na mesma ordem. Os
+atalhos `iniciar_verificador.bat` (Windows) e `iniciar_verificador.sh` (Linux e
+macOS) rodam `uv run main.py` (sem o uv, caem no Python do sistema); a animação
+do topo do README fica em `assets/`. O `uv.lock` trava o grupo de
+desenvolvimento e nunca se edita à mão. O `senhas_comuns.txt` traz as 150 senhas
+da lista portuguesa do SecLists, em cópia exata: nunca o edite.
+
+O que vale para o repositório inteiro fica na raiz, não aqui: o `.gitattributes`
+(LF em tudo e CRLF nos `.bat`), o `CONTRIBUTING.md`, o `CODE_OF_CONDUCT.md`, o
+`SECURITY.md` e o `.github/` (CI, CodeQL, pip-audit, Dependabot, templates e o
+`scripts/conferir_impessoalidade.py`).
 
 ### Funções (em `main.py`)
 
