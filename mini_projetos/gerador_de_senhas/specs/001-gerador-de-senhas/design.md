@@ -523,14 +523,12 @@ nenhuma chamada a `open`, `write_text` ou `write_bytes` aparece e que `sys.argv`
 
 ## Notas de implementação
 
-- **Testes:** 128 casos em `tests/test_main.py` (etapas 1 e 2, implementadas juntas). Ruff, black
-  e mypy strict verdes.
 - **`eh_numero`:** a conferência `isascii()` e `isdecimal()` ficou numa função pequena, usada por
   `conferir_opcao` e por `conferir_numero`, para a regra não se repetir.
 - **Senha da demonstração:** com a semente 2026, o `random` gera `pO#$?nC/<*1,)~!.`, a mesma do
   quadro ilustrativo.
 - **Testes:** 134 casos: 128 em `tests/test_main.py` (etapas 1 e 2) e 6 em
-  `tests/test_readme_en.py` (etapa 3).
+  `tests/test_readme_en.py` (etapa 3). Ruff, black e mypy strict verdes.
 - **ADR-3, a média de tentativas:** a conta exata, por inclusão e exclusão, dá 46% das senhas
   de 8 caracteres e 82% das de 16 cumprindo a regra com os quatro tipos; o trade-off do ADR-3
   dizia "quase sempre uma" para 16 caracteres e foi corrigido para "cerca de 4 em cada 5". A
