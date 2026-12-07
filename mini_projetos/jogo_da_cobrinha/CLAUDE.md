@@ -29,7 +29,7 @@ uv run pytest tests/test_main.py::test_verificar_colisoes_sem_colisao -v
 # Lint, formatação e tipos (nesta ordem)
 uv run ruff check .          # lint (substitui flake8 + isort)
 uv run ruff check --fix .    # corrige automaticamente o que for seguro
-uv run black .               # formatação
+uv run ruff format .          # formatação
 uv run mypy                  # tipos (arquivos em [tool.mypy] files)
 
 # Gerenciar dependências
@@ -77,18 +77,19 @@ Detalhamento completo (RF-NN, ADRs) em
   `bool`).
 - **Estilo de código:** docstrings em português nas funções, classes e módulos
   públicos, type hints completos (`mypy` em modo `strict`), comentários que
-  explicam o *porquê* e não o *quê*, linhas de até 88 caracteres (`black`).
+  explicam o *porquê* e não o *quê*, linhas de até 88
+  caracteres (`ruff format`).
 - **README bilíngue:** o português fica em `README.md` e o inglês em
   `README.en.md`, com as mesmas seções na mesma ordem. Mudou um, muda o outro
   no mesmo PR; o `tests/test_readme_en.py` pega o desalinhamento de estrutura.
 
 ## Qualidade e automação
 
-Sequência do portão, sempre nesta ordem: `ruff check .` → `black --check
-.` → `mypy` → `pytest`. O `../../.github/workflows/ci.yml` roda exatamente essa
-sequência (Python 3.12, o piso, 3.14 e 3.15, `ubuntu-26.04`) em todo push na `main` e
-em todo PR — um check verde no PR significa o mesmo que um clone limpo
-passando.
+Sequência do portão, sempre nesta ordem: `ruff check .` →
+`ruff format --check .` → `mypy` → `pytest`. O `../../.github/workflows/ci.yml`
+roda exatamente essa sequência (Python 3.12, o piso, 3.14 e 3.15,
+`ubuntu-26.04`) em todo push na `main` e em todo PR: um check verde no PR
+significa o mesmo que um clone limpo passando.
 
 Sem hooks de `.claude/` neste projeto (repositório pequeno demais para
 justificar automação por evento); rode o portão manualmente antes de
@@ -119,7 +120,7 @@ comportamento ou a documentação mudou, e rode o portão de qualidade.
 O projeto tem uma dependência de runtime condicional:
 `windows-curses; sys_platform == 'win32'` (supre o módulo `curses`, que
 não existe na stdlib do Windows). O `uv` resolve o marcador de plataforma
-sozinho — instala só onde faz sentido. O grupo `dev` (`ruff`, `black`,
+sozinho: instala só onde faz sentido. O grupo `dev` (`ruff`,
 `mypy`, `pytest`) é travado junto no `uv.lock`. Commite `pyproject.toml`
 **e** `uv.lock` juntos; nunca edite o lock à mão.
 

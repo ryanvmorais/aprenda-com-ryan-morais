@@ -3,7 +3,7 @@
 #
 #   [project]                 metadados + dependência de runtime (curses no Windows)
 #   [dependency-groups] dev   ferramentas de qualidade (uv instala por padrão)
-#   [tool.*]                  config de ruff, black, mypy e pytest
+#   [tool.*]                  config de ruff, mypy e pytest
 #
 # As versões exatas do grafo (runtime + dev) ficam travadas no uv.lock (gerado
 # por `uv lock`). Commite pyproject.toml e uv.lock juntos.
@@ -26,7 +26,6 @@ dependencies = [
 [dependency-groups]
 dev = [
     "ruff>=0.17.5",
-    "black>=26.10.1",
     "mypy>=2.4.1",
     "pytest>=9.2.0",
 ]
@@ -38,7 +37,7 @@ package = false
 # um pacote sequestrado costuma ser retirado do PyPI antes disso.
 exclude-newer = "7 days"
 
-# --- Linter (substitui o flake8 + isort, lê o pyproject nativamente) ---
+# --- Linter e formatador (substituem flake8, isort e black) ---
 [tool.ruff]
 line-length = 88
 target-version = "py312"
@@ -48,13 +47,8 @@ target-version = "py312"
 select = ["E", "W", "F", "I", "UP"]
 
 [tool.ruff.format]
-# O Markdown fica como foi escrito: os blocos de código das specs são esboços de leitura.
+# O Markdown fica como está: os blocos de código das specs são esboços.
 exclude = ["*.md"]
-
-# --- Formatador ---
-[tool.black]
-line-length = 88
-target-version = ["py312"]
 
 # --- Type checker ---
 [tool.mypy]

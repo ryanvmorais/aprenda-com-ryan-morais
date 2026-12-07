@@ -50,7 +50,7 @@ desenvolvimento a partir do `uv.lock`; `uv run <comando>` executa dentro do
 ambiente sem precisar ativá-lo.
 
 **Por que este:** o projeto não tem dependência de runtime (só stdlib), mas as
-ferramentas de qualidade (ruff, black, mypy, pytest) precisam de um ambiente
+ferramentas de qualidade (ruff, mypy, pytest) precisam de um ambiente
 isolado e reprodutível. `uv` é uma ordem de magnitude mais rápido que
 `pip`/`venv`, usa o `pyproject.toml` padrão (PEP 621) e gera um lockfile real
 (`uv.lock`) — hoje o fluxo padrão em projetos Python novos.
@@ -67,32 +67,25 @@ a diferença entre `[project.dependencies]` (runtime, vazio aqui) e
 
 ### Ruff
 
-O linter — substitui Flake8 + isort + pyupgrade num binário só, quase
-instantâneo. Aqui verifica erros óbvios (`F`), estilo `pycodestyle` (`E`/`W`),
-ordena imports (`I`) e sugere sintaxe moderna (`UP`).
+O linter e o formatador: substitui Flake8 + isort + pyupgrade + Black num
+binário só, quase instantâneo. Como linter, verifica erros óbvios (`F`),
+estilo `pycodestyle` (`E`/`W`), ordena imports (`I`) e sugere sintaxe moderna
+(`UP`). Como formatador, reescreve o arquivo no estilo canônico; ninguém
+revisa espaçamento em code review.
 
 **Por que este:** é um dos linters Python mais usados hoje; um só
 comando (`ruff check .`) substitui o que antes precisava de 3-4 ferramentas
-separadas.
+separadas. O formatador vem na mesma ferramenta: uma configuração só no
+`pyproject.toml`, uma dependência a menos para atualizar e um portão mais
+rápido.
 
 **Estudar:** `uv run ruff check .`, `uv run ruff check --fix .` (corrige o que
 for seguro), a tabela `select` no `pyproject.toml` (cada letra é uma família
-de regra).
+de regra), `uv run ruff format .` (reformata) e `uv run ruff format --check .`
+(só confere, usado no CI).
 
-**Docs:** [documentação do Ruff](https://docs.astral.sh/ruff/)
-
-### Black
-
-O formatador — sem configuração para discutir (mesma filosofia do `gofmt`).
-Reescreve o arquivo no estilo canônico do Black; ninguém revisa espaçamento em
-code review.
-
-**Por que este:** padrão de-facto do ecossistema Python; usado em larga escala.
-
-**Estudar:** `uv run black .` (reformata), `uv run black --check .` (só
-verifica, usado no CI).
-
-**Docs:** [documentação do Black](https://black.readthedocs.io/)
+**Docs:** [documentação do Ruff](https://docs.astral.sh/ruff/) e
+[do formatador](https://docs.astral.sh/ruff/formatter/)
 
 ### Mypy
 
@@ -146,8 +139,8 @@ movida depois de publicada, o SHA não.
 
 ### GitHub Actions (CI)
 
-Roda o mesmo portão que você roda local — `ruff` → `black --check` → `mypy` →
-`pytest` — em todo push na `main` e em todo PR, numa matriz de Python 3.12 (o
+Roda o mesmo portão que você roda local (`ruff` → `ruff format --check` → `mypy`
+→ `pytest`) em todo push na `main` e em todo PR, numa matriz de Python 3.12 (o
 piso), 3.14 e 3.15. Um check verde no PR significa o mesmo que um clone limpo
 passando.
 

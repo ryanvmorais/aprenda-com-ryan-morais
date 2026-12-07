@@ -1,8 +1,8 @@
 # Pipeline de CI (GitHub Actions) do repositorio. O job `qualidade` espelha o portao de
-# qualidade local dos mini projetos (ruff -> black --check -> mypy -> pytest) para que um
-# check verde no PR signifique o mesmo que um clone limpo passando, com um job por projeto
-# x versao do Python. O job `impessoalidade` confere o repositorio inteiro de uma vez, e o
-# job `scripts` roda os testes dos scripts do repositorio (.github/scripts/).
+# qualidade local dos mini projetos (ruff -> ruff format --check -> mypy -> pytest) para
+# que um check verde no PR signifique o mesmo que um clone limpo passando, com um job por
+# projeto x versao do Python. O job `impessoalidade` confere o repositorio inteiro de uma
+# vez, e o job `scripts` roda os testes dos scripts do repositorio (.github/scripts/).
 #
 # Cada projeto de mini_projetos/ e um projeto uv independente (pyproject.toml e uv.lock
 # proprios); por isso os comandos rodam dentro da pasta dele.
@@ -80,8 +80,8 @@ jobs:
       - name: Ruff (lint + ordem de imports)
         run: uv run ruff check .
 
-      - name: Black (formatacao)
-        run: uv run black --check .
+      - name: Ruff (formatacao)
+        run: uv run ruff format --check .
 
       - name: Mypy (tipos)
         run: uv run mypy

@@ -87,32 +87,25 @@ as constantes `curses.KEY_*`.
 
 ### Ruff
 
-O linter — substitui Flake8 + isort + pyupgrade num binário só, quase
-instantâneo. Aqui verifica erros óbvios (`F`), estilo `pycodestyle`
-(`E`/`W`), ordena imports (`I`) e sugere sintaxe moderna (`UP`).
+O linter e o formatador: substitui Flake8 + isort + pyupgrade + Black num
+binário só, quase instantâneo. Como linter, verifica erros óbvios (`F`),
+estilo `pycodestyle` (`E`/`W`), ordena imports (`I`) e sugere sintaxe moderna
+(`UP`). Como formatador, reescreve o arquivo no estilo canônico; ninguém
+revisa espaçamento em code review.
 
-**Por que este:** é um dos linters Python mais usados hoje; um
-só comando (`ruff check .`) substitui o que antes precisava de 3-4
-ferramentas separadas.
+**Por que este:** é um dos linters Python mais usados hoje; um só
+comando (`ruff check .`) substitui o que antes precisava de 3-4 ferramentas
+separadas. O formatador vem na mesma ferramenta: uma configuração só no
+`pyproject.toml`, uma dependência a menos para atualizar e um portão mais
+rápido.
 
-**Estudar:** `uv run ruff check .`, `uv run ruff check --fix .` (corrige o
-que for seguro), a tabela `select` no `pyproject.toml` (cada letra é uma
-família de regra).
+**Estudar:** `uv run ruff check .`, `uv run ruff check --fix .` (corrige o que
+for seguro), a tabela `select` no `pyproject.toml` (cada letra é uma família
+de regra), `uv run ruff format .` (reformata) e `uv run ruff format --check .`
+(só confere, usado no CI).
 
-**Docs:** [documentação do Ruff](https://docs.astral.sh/ruff/)
-
-### Black
-
-O formatador — sem configuração para discutir (mesma filosofia do
-`gofmt`). Reescreve o arquivo no estilo canônico do Black; ninguém revisa
-espaçamento em code review.
-
-**Por que este:** padrão de-facto do ecossistema Python; usado em larga escala.
-
-**Estudar:** `uv run black .` (reformata), `uv run black --check .` (só
-verifica, usado no CI).
-
-**Docs:** [documentação do Black](https://black.readthedocs.io/)
+**Docs:** [documentação do Ruff](https://docs.astral.sh/ruff/) e
+[do formatador](https://docs.astral.sh/ruff/formatter/)
 
 ### Mypy
 
@@ -159,7 +152,7 @@ repositório sozinhos, sem ninguém precisar lembrar de rodar.
 
 ### GitHub Actions (CI)
 
-O servidor que roda o portão de qualidade (`ruff` → `black --check` →
+O servidor que roda o portão de qualidade (`ruff` → `ruff format --check` →
 `mypy` → `pytest`) em todo push na `main` e em todo PR, em três versões do
 Python: 3.12 (o piso), 3.14 e 3.15. As Actions ficam fixadas pelo SHA do
 commit, com a versão no comentário.
