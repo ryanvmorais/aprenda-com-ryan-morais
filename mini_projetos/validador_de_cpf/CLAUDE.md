@@ -32,7 +32,7 @@ uv run pytest tests/test_main.py::test_calcular_digitos_do_exemplo_da_receita_da
 # Lint, formatação e tipos (nesta ordem)
 uv run ruff check .          # lint (substitui flake8 + isort)
 uv run ruff check --fix .    # corrige automaticamente o que for seguro
-uv run black .               # formatação
+uv run ruff format .          # formatação
 uv run mypy                  # tipos (arquivos em [tool.mypy] files)
 
 # Gerenciar dependências de desenvolvimento (não há dependências de runtime)
@@ -116,7 +116,8 @@ só vive na variável `resultado` até a próxima volta. Detalhamento completo
   `ASCII`) e de domínio (`CPF`).
 - **Estilo de código:** docstrings em português nas funções, classes e módulos
   públicos, type hints completos (`mypy` em modo `strict`), comentários que
-  explicam o *porquê* e não o *quê*, linhas de até 88 caracteres (`black`).
+  explicam o *porquê* e não o *quê*, linhas de até 88
+  caracteres (`ruff format`).
 - **Funções puras:** cálculo, conferência, formatação e textos devolvem o
   resultado sem ler o teclado nem imprimir; só `exibir_tela` e `main` tocam no
   terminal.
@@ -128,10 +129,11 @@ só vive na variável `resultado` até a próxima volta. Detalhamento completo
 
 ## Qualidade e automação
 
-Sequência do portão, sempre nesta ordem: `ruff check .` → `black --check .`
-→ `mypy` → `pytest`. O `../../.github/workflows/ci.yml` roda exatamente essa
-sequência (Python 3.12, o piso, 3.14 e 3.15) em todo push na `main` e em todo PR — um
-check verde no PR significa o mesmo que um clone limpo passando.
+Sequência do portão, sempre nesta ordem: `ruff check .` →
+`ruff format --check .` → `mypy` → `pytest`. O `../../.github/workflows/ci.yml`
+roda exatamente essa sequência (Python 3.12, o piso, 3.14 e 3.15) em todo push
+na `main` e em todo PR: um check verde no PR significa o mesmo que um clone
+limpo passando.
 
 Sem hooks de `.claude/` neste projeto (repositório pequeno demais para
 justificar automação por evento); rode o portão manualmente antes de
@@ -150,7 +152,7 @@ comportamento ou a documentação mudou, e rode o portão de qualidade.
 ## Gestão de dependências (uv)
 
 O projeto **não tem dependência de runtime** — só a biblioteca padrão do
-Python. O `uv` gerencia apenas o grupo `dev` (`ruff`, `black`, `mypy`,
+Python. O `uv` gerencia apenas o grupo `dev` (`ruff`, `mypy`,
 `pytest`), travado em `uv.lock`. Commite `pyproject.toml` **e** `uv.lock`
 juntos; nunca edite o lock à mão.
 

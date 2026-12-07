@@ -310,8 +310,7 @@ def descrever_entropia(quantidade: int, tamanho_alfabeto: int) -> str:
         # pela vírgula, sem depender do `locale` do sistema.
         resultado = "≈ " + f"{bits:.1f}".replace(".", ",")
     return (
-        f"Entropia estimada: {quantidade} × log2({tamanho_alfabeto}) "
-        f"{resultado} bits"
+        f"Entropia estimada: {quantidade} × log2({tamanho_alfabeto}) {resultado} bits"
     )
 
 

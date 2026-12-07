@@ -4,7 +4,7 @@
 #   [project]                metadados; sem dependências de runtime (apenas
 #                             biblioteca padrão do Python)
 #   [dependency-groups] dev  lint / formatação / tipos / testes
-#   [tool.*]                 ruff, black, mypy, pytest
+#   [tool.*]                 ruff, mypy, pytest
 #
 # As versões exatas do grafo de dependências de dev ficam fixadas no
 # uv.lock (`uv lock`); as linhas aqui são apenas pisos mínimos.
@@ -23,7 +23,6 @@ dependencies = []
 [dependency-groups]
 dev = [
     "ruff>=0.17.6",
-    "black>=26.10.1",
     "mypy>=2.4.1",
     "pytest>=9.2.0",
 ]
@@ -34,7 +33,7 @@ package = false  # é um script, não uma lib instalável
 # um pacote sequestrado costuma ser retirado do PyPI antes disso.
 exclude-newer = "7 days"
 
-# --- Lint (substitui flake8 + isort) ---
+# --- Lint e formatação (substituem flake8, isort e black) ---
 [tool.ruff]
 line-length = 88
 
@@ -42,10 +41,9 @@ line-length = 88
 # pyflakes+pycodestyle, isort, pyupgrade, bugbear, simplify, comprehensions, ruff-native
 select = ["E", "F", "I", "UP", "B", "SIM", "C4", "RUF"]
 
-# --- Formatador ---
-[tool.black]
-line-length = 88
-target-version = ["py312"]  # trava a checagem de segurança do black no piso de requires-python
+[tool.ruff.format]
+# O Markdown fica como está: os blocos de código das specs são esboços.
+exclude = ["*.md"]
 
 # --- Type checker ---
 [tool.mypy]

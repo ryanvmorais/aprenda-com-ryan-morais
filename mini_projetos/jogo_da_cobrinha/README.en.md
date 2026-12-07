@@ -55,7 +55,7 @@ To give you the best learning experience, the project uses the following technol
 | **uv** | Dependency and virtual environment manager: creates the environment, installs `windows-curses` on Windows and runs the game with a single command. |
 | **Terminal** | The interface where the game runs and receives the player's keys (CMD, PowerShell or the VS Code/PyCharm terminal). |
 
-The quality tools (Ruff, Black, Mypy and Pytest) are in [Quality and tests](#quality-and-tests). For the reasoning behind each choice, see [docs/stack.md](docs/stack.md) (in Portuguese).
+The quality tools (Ruff, Mypy and Pytest) are in [Quality and tests](#quality-and-tests). For the reasoning behind each choice, see [docs/stack.md](docs/stack.md) (in Portuguese).
 
 ---
 
@@ -90,7 +90,7 @@ uv sync
 uv run ruff check .
 
 # Formatting
-uv run black --check .
+uv run ruff format --check .
 
 # Type checking
 uv run mypy

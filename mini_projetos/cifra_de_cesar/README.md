@@ -68,7 +68,7 @@ Para garantir a melhor experiência de aprendizado, o projeto utiliza as seguint
 | **uv** | Gerenciador de dependências e ambientes virtuais: cria o ambiente e roda o programa com um único comando. |
 | **Terminal** | Interface onde o resultado aparece e recebe as escolhas do usuário (CMD, PowerShell ou o terminal do VS Code/PyCharm). |
 
-As ferramentas de qualidade (Ruff, Black, Mypy e Pytest) estão em [Qualidade e testes](#qualidade-e-testes). Para o porquê de cada escolha, veja [docs/stack.md](docs/stack.md).
+As ferramentas de qualidade (Ruff, Mypy e Pytest) estão em [Qualidade e testes](#qualidade-e-testes). Para o porquê de cada escolha, veja [docs/stack.md](docs/stack.md).
 
 ---
 
@@ -103,7 +103,7 @@ uv sync
 uv run ruff check .
 
 # Formatação
-uv run black --check .
+uv run ruff format --check .
 
 # Checagem de tipos
 uv run mypy

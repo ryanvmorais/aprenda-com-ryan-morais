@@ -18,7 +18,7 @@ uv run main.py
 
 # Portão de qualidade completo, nesta ordem
 uv run ruff check --fix .   # lint + organiza imports (altera arquivos)
-uv run black .               # formatação (altera arquivos)
+uv run ruff format .          # formatação (altera arquivos)
 uv run mypy main.py tests    # checagem de tipos (só reporta)
 uv run pytest                # testes
 
@@ -66,7 +66,7 @@ linguagem e termos técnicos universais (`int`, `str`, `bool`).
 
 Estilo de código: docstrings em português nas funções e módulos públicos, type
 hints completos (`mypy` em modo `strict`), comentários que explicam o *porquê* e
-não o *quê*, linhas de até 88 caracteres (`black`).
+não o *quê*, linhas de até 88 caracteres (`ruff format`).
 
 README bilíngue: o português fica em `README.md` e o inglês em `README.en.md`, com
 as mesmas seções na mesma ordem. Mudou um, muda o outro no mesmo PR; o
@@ -74,7 +74,7 @@ as mesmas seções na mesma ordem. Mudou um, muda o outro no mesmo PR; o
 
 ## Qualidade e automação
 
-Sequência: `ruff check --fix` → `black` → `mypy` → `pytest`. CI
+Sequência: `ruff check --fix` → `ruff format` → `mypy` → `pytest`. CI
 (`../../.github/workflows/ci.yml`) roda a mesma sequência em Python 3.12 (o
 piso), 3.14 e 3.15 a cada push/PR. Sem hooks locais configurados.
 
@@ -100,7 +100,7 @@ comportamento ou a documentação mudou, e rode o portão de qualidade.
 
 `uv` gerencia tudo — commite `pyproject.toml` **e** `uv.lock`. O projeto não
 tem dependências de runtime (`dependencies = []`); só o grupo `dev`
-(ruff, black, mypy, pytest). `[tool.uv] package = false`: é um script, não
+(ruff, mypy, pytest). `[tool.uv] package = false`: é um script, não
 uma biblioteca instalável — não crie `src/` nem um `[build-system]` para ele.
 Dependabot (`../../.github/dependabot.yml`) abre, aos domingos, um PR agrupado por ecossistema (um major vem em PR próprio); revise
 cada PR conferindo as notas de versão e o resultado do CI.

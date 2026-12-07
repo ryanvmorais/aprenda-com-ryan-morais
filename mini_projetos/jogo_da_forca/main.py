@@ -397,8 +397,7 @@ def jogar_partida(tema: str, palavra: str, ler: Leitor = input) -> bool:
     erros = contar_erros(letras_da_palavra, tentadas)
     if venceu:
         mensagem = (
-            f"🎉 Você descobriu a palavra: {palavra.upper()}! "
-            f"Erros cometidos: {erros}."
+            f"🎉 Você descobriu a palavra: {palavra.upper()}! Erros cometidos: {erros}."
         )
     else:
         mensagem = f"💀 A forca completou. A palavra era {palavra.upper()}."

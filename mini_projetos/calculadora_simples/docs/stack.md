@@ -57,35 +57,27 @@ Docs: https://docs.astral.sh/uv/
 
 ### ruff
 
-O que é/faz: lint e organização de imports num binário só (substitui
-flake8 + isort + várias outras ferramentas de uma vez).
+O que é/faz: lint, organização de imports e formatação de código num binário
+só (substitui flake8 + isort + black, entre outras ferramentas). Como
+formatador, decide indentação, aspas e quebras de linha; aqui, só o
+`line-length` vem configurado.
 
 Por que este: é o linter Python mais rápido hoje e já é o padrão em projetos
 Python novos — regra deste projeto: `select = ["E", "F", "I", "UP", "B", "SIM",
-"C4", "RUF"]`.
+"C4", "RUF"]`. O formatador vem na mesma ferramenta: uma configuração só no
+`pyproject.toml`, uma dependência a menos para atualizar e um portão mais
+rápido. Não há o que discutir sobre estilo: o `ruff format` decide, e todo mundo
+segue.
 
 O que estudar:
 - `uv run ruff check --fix .` — como o autofix decide o que mudar sozinho.
 - O significado dos códigos de regra (`E`/`F` = pycodestyle/pyflakes, `I` =
   isort, `UP` = pyupgrade, `B` = bugbear, `SIM` = simplify).
+- `uv run ruff format .` reformata os arquivos; `uv run ruff format --check .`
+  só confere, sem alterar nada (é o que o CI roda). Não tente entender a saída,
+  só confie nela.
 
-Docs: https://docs.astral.sh/ruff/
-
-### black
-
-O que é/faz: formatador de código — decide indentação, aspas, quebras de
-linha, sem opção de configuração além do `line-length`.
-
-Por que este: é o formatador Python de-facto (não há o que discutir sobre
-estilo — o black decide, e todo mundo segue), e a "briga zero" é o ponto:
-nunca se reformata manualmente contra ele.
-
-O que estudar:
-- `uv run black .` — não tenta entender a saída, só confie nela.
-- `target-version` — por que este projeto trava em `py312` (o piso de
-  `requires-python`), mesmo rodando em versões mais novas, como as do CI.
-
-Docs: https://black.readthedocs.io/
+Docs: https://docs.astral.sh/ruff/ e https://docs.astral.sh/ruff/formatter/
 
 ### mypy
 
@@ -134,10 +126,10 @@ as dependências. Os arquivos ficam na `../../.github/`, na raiz do repositório
 
 ### GitHub Actions
 
-O que é/faz: serviço de automação do GitHub. O `ci.yml` roda `ruff`, `black
---check`, `mypy` e `pytest` a cada push e PR, em Python 3.12 (o piso), 3.14 e
-3.15, para provar que o código funciona em todas as versões que o projeto diz
-suportar.
+O que é/faz: serviço de automação do GitHub. O `ci.yml` roda `ruff`, `ruff
+format --check`, `mypy` e `pytest` a cada push e PR, em Python 3.12 (o piso),
+3.14 e 3.15, para provar que o código funciona em todas as versões que o
+projeto diz suportar.
 
 Por que este: é grátis para repositório público e já vive junto do código e
 dos PRs — não há servidor de CI separado para manter. As Actions são fixadas
@@ -197,7 +189,7 @@ O que é/faz: robô do GitHub que abre PRs de atualização de dependências
 (`uv` e `github-actions`), aos domingos, agrupados por ecossistema; um major
 vem em PR próprio. Uma versão nova espera 7 dias (cooldown) antes de virar PR.
 
-Por que este: manter ruff, black, mypy, pytest e as Actions em dia sem
+Por que este: manter ruff, mypy, pytest e as Actions em dia sem
 lembrar de olhar. Contra o Renovate: mais configurável, mas exige instalar
 um app à parte; o Dependabot já vem no GitHub e cobre `uv` e Actions. O cooldown evita adotar uma release recém-saída que pode
 quebrar no dia da publicação; as security updates ignoram o cooldown.
