@@ -481,7 +481,7 @@ def test_descrever_resultado_repassa_cada_motivo_de_recusa(entrada: str) -> None
 
 def test_descrever_gerado_com_o_numero_a_regiao_e_o_aviso() -> None:
     assert descrever_gerado(CPF_RECEITA) == (
-        "🎲 CPF gerado: 280.012.389-38\n" "Região fiscal 9: PR e SC\n" f"{AVISO_GERADO}"
+        f"🎲 CPF gerado: 280.012.389-38\nRegião fiscal 9: PR e SC\n{AVISO_GERADO}"
     )
 
 

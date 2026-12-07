@@ -6,7 +6,7 @@
 # Para cada mini projeto com arquivo no commit, roda a sequência do job
 # "qualidade" do CI (.github/workflows/ci.yml) na pasta dele, em modo
 # VERIFICAÇÃO: não altera arquivos (para corrigir, `uv run ruff check --fix .`
-# e `uv run black .` na pasta do projeto). Em todo commit, roda também a
+# e `uv run ruff format .` na pasta do projeto). Em todo commit, roda também a
 # conferência de impessoalidade do repositório inteiro. Aborta o commit na
 # primeira falha.
 #
@@ -25,11 +25,11 @@ projetos=$(git diff --cached --name-only --diff-filter=ACMRD \
 for projeto in $projetos; do
   pasta="$raiz/mini_projetos/$projeto"
   [ -f "$pasta/pyproject.toml" ] || continue
-  echo "[pre-commit] $projeto: ruff, black --check, mypy, pytest..."
+  echo "[pre-commit] $projeto: ruff, ruff format --check, mypy, pytest..."
   (
     cd "$pasta"
     uv run ruff check .
-    uv run black --check .
+    uv run ruff format --check .
     uv run mypy
     uv run pytest -q
   )

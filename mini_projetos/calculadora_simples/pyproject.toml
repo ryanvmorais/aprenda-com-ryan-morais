@@ -42,6 +42,10 @@ line-length = 88
 # pyflakes+pycodestyle, isort, pyupgrade, bugbear, simplify, comprehensions, ruff-native
 select = ["E", "F", "I", "UP", "B", "SIM", "C4", "RUF"]
 
+[tool.ruff.format]
+# O Markdown fica como foi escrito: os blocos de código das specs são esboços de leitura.
+exclude = ["*.md"]
+
 # --- Formatador ---
 [tool.black]
 line-length = 88
