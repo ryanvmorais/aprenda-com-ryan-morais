@@ -40,14 +40,14 @@ _NOME_PERMITIDO_POR_ARQUIVO = {"LICENSE", "pyproject.toml"}
 _NOME_PERMITIDO_POR_CAMINHO = {"README.md", "README.en.md"}
 
 # Skills do mantenedor: um comando `/nome` delas em `CLAUDE.md` ou `.claude/` não
-# funciona para quem clonou. As famílias (`atualizar-*`, `auditoria-*`) vão por
-# padrão, para a skill nova da família não passar. O lookbehind evita casar
+# funciona para quem clonou. As famílias (`atualizar-*`, `auditoria-*`, `enxugar-*`)
+# vão por padrão, para a skill nova da família não passar. O lookbehind evita casar
 # caminhos (`docs/stack.md`).
 _SKILL_PESSOAL = re.compile(
     r"(?<![\w./-])/(idioma|spec|estilo-arquivos|fechar-sessao|atualizar-[a-z]+"
     r"|auditoria-[a-z]+|revisar-dependabot|nova-interface|stack|novo-projeto"
     r"|qualidade-python|qualidade|limpar-branches|preparar-release"
-    r"|enxugar-memoria)\b"
+    r"|enxugar-[a-z]+|retrospectiva)\b"
 )
 
 # Caminhos que só existem na máquina de quem mantém (Windows e Linux), o link de uma
