@@ -18,7 +18,7 @@ novo é visto falhando uma vez, com a linha que ele guarda desfeita, antes do `[
 ## Etapa 1 — Ambiente, níveis 1 e 2 e o menu
 
 Bloqueada por: nenhuma.
-PR: 1 de 4.
+PR: 1 de 4 (#115).
 
 - [x] `pyproject.toml`: manifesto gerenciado pelo `uv`, no formato do manifesto da `cifra_de_cesar`
       (`requires-python = ">=3.12"`, `package = false`, `exclude-newer = "7 days"`), com
@@ -67,7 +67,7 @@ PR: 1 de 4.
 ## Etapa 2 — Nível 3: AES-GCM e o ataque de dicionário
 
 Bloqueada por: Etapa 1.
-PR: 2 de 4, junto com a Etapa 3.
+PR: 2 de 4, junto com a Etapa 3 (#117).
 
 - [x] `main.py`: as constantes `SENHA_DA_DORA`, `PALAVRAS`, `FINAIS`, `ITERACOES`,
       `TAMANHO_CHAVE`, `TAMANHO_SAL` e `TAMANHO_IV`, as 100 palavras copiadas da lista do
@@ -93,7 +93,7 @@ PR: 2 de 4, junto com a Etapa 3.
 ## Etapa 3 — Nível 4: o Argon2id e a estimativa
 
 Bloqueada por: Etapa 2.
-PR: 2 de 4, junto com a Etapa 2.
+PR: 2 de 4, junto com a Etapa 2 (#117).
 
 - [x] `main.py`: as constantes `SENHA_DO_CAIO`, `CONTAS_DO_CAIO`, `MEMORIA_KIB`, `PASSADAS`, `VIAS`
       e `PALPITES_MEDIDOS`. — RF-07, RNF-08, RNF-10, ADR-6
