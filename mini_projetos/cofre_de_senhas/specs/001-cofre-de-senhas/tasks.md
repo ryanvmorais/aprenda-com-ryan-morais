@@ -115,7 +115,7 @@ PR: 2 de 4, junto com a Etapa 2 (#117).
 ## Etapa 4 — Nível 4: a adulteração
 
 Bloqueada por: Etapa 3.
-PR: 3 de 4.
+PR: 3 de 4 (#118).
 
 - [x] `main.py`: as constantes `TAMANHO_NONCE` e `TROCA`, `cifrar_ctr(texto, chave)`,
       `decifrar_ctr(arquivo, chave)`, `posicao_da_troca(cabecalho)` e
