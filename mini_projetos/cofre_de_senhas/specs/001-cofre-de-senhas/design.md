@@ -1,6 +1,6 @@
 ---
 feature: Cofre de senhas via terminal, em quatro níveis, cada um atacado e corrigido pelo seguinte
-status: aprovado
+status: em andamento
 date: 2026-12-21
 related:
   - 001-cofre-de-senhas/requirements.md
@@ -656,3 +656,28 @@ do `os` e do `sys` só `os.name`, `os.system`, `os.urandom` e `sys.stdout` são 
 `input` só aparece como padrão do `ler`. Três testes medem a largura das linhas dos textos do
 programa, do contador e do quadro inteiro (54 colunas, com os emojis contando duas). Ver
 `tests/test_main.py` e a seção "Testes" do `requirements.md`.
+
+## Desvios
+
+1. **RF-06, RF-07:** `descrever_nivel_3` e `descrever_nivel_4` têm uma linha para o `Ataque` que
+   não abriu o cofre (`🔒 Nenhum palpite abriu o cofre, em …` e `🔒 Cofre da Dora: nenhum palpite
+   abriu, em …`). O programa nunca a mostra, porque a senha da Dora está na lista, mas o tipo do
+   `Ataque` admite os campos `None`, e o texto não fica sem resposta para eles.
+2. **Estratégia de testes:** `medir_palpite` e `mostrar_progresso` têm testes diretos, fora dos
+   pontos de encaixe. O primeiro conta as derivações e confere a média, que o quadro do nível 4
+   só mostra arredondada; o segundo confere o `\r` do contador, que em `main()` sai misturado à
+   tela.
+
+## Notas de implementação
+
+- **Tempos dos níveis 3 e 4,** medidos numa rodada real do `main.py` num notebook com Windows 11
+  e o `cryptography` 51.0.1: o ataque ao PBKDF2 abre o cofre no palpite 237 em 78 ms, contando o
+  contador; o ataque ao Argon2id, em 7,2 s; um palpite custa 0,3 ms com o PBKDF2 e 28,6 ms com o
+  Argon2id (96 vezes mais); a estimativa do cofre do Caio dá 500 × 28,6 ms = 14,3 s.
+- **Suíte das etapas 2 e 3:** 96 testes em 1,1 s; o Argon2id de custo mínimo leva 0,05 ms por
+  palpite, e a única derivação com os parâmetros reais é a do teste que abre um cofre trancado
+  pelo `derivar_argon2id` com um Argon2id montado com os valores escritos no teste.
+- **Sabotagem dirigida:** 47 sabotagens no `main.py`, uma por vez, e os 56 testes novos ou
+  mudados vistos falhando ao menos uma vez. A sabotagem do `except (KeyboardInterrupt,
+  EOFError)` não deixa um teste vermelho: o `KeyboardInterrupt` sobe até o pytest e interrompe a
+  suíte, o que também prova que o Ctrl+C no meio do ataque depende dessa linha.
