@@ -107,51 +107,57 @@ def calculadora() -> None:
     lista_simbolos = list(operacoes.keys())
     lista_nomes = list(operacoes.values())
 
-    while True:
-        limpar_tela()
-        exibir_menu(lista_nomes)
+    try:
+        while True:
+            limpar_tela()
+            exibir_menu(lista_nomes)
 
-        try:
-            print("\nEscolha a operação que deseja realizar:")
-            escolha = int(input(f"Digite o número (1-{len(lista_simbolos)}): ")) - 1
+            try:
+                print("\nEscolha a operação que deseja realizar:")
+                escolha = int(input(f"Digite o número (1-{len(lista_simbolos)}): ")) - 1
 
-            # Validação do intervalo da escolha
-            if escolha < 0 or escolha >= len(lista_simbolos):
-                print("⚠️ Opção inválida! Tente novamente.")
-                input("Pressione Enter...")
+                # Validação do intervalo da escolha
+                if escolha < 0 or escolha >= len(lista_simbolos):
+                    print("⚠️ Opção inválida! Tente novamente.")
+                    input("Pressione Enter...")
+                    continue
+
+                simbolo_atual = lista_simbolos[escolha]
+                nome_da_op = lista_nomes[escolha]
+
+                print(f"\nOperação escolhida: {nome_da_op}")
+
+                valor1 = float(input("Digite o primeiro valor: "))
+                valor2 = float(input("Digite o segundo valor: "))
+
+                # Processa o cálculo chamando a função lógica
+                resultado = realizar_calculo(valor1, valor2, simbolo_atual)
+
+                print(f"\nRESULTADO: {valor1} {simbolo_atual} {valor2} = {resultado}")
+                print("==========================================")
+
+            except ZeroDivisionError:
+                print("⚠️ Erro: Divisão por zero!")
+                input("Pressione Enter para continuar...")
+                continue
+            except ValueError:
+                print("⚠️ Erro: Por favor, digite apenas números.")
+                input("Pressione Enter para continuar...")
                 continue
 
-            simbolo_atual = lista_simbolos[escolha]
-            nome_da_op = lista_nomes[escolha]
+            # Opção de Replay / Sair
+            print("\nDeseja realizar outra operação?")
+            print("(Digite 1 para SAIR ou qualquer outra tecla para CONTINUAR)")
 
-            print(f"\nOperação escolhida: {nome_da_op}")
-
-            valor1 = float(input("Digite o primeiro valor: "))
-            valor2 = float(input("Digite o segundo valor: "))
-
-            # Processa o cálculo chamando a função lógica
-            resultado = realizar_calculo(valor1, valor2, simbolo_atual)
-
-            print(f"\nRESULTADO: {valor1} {simbolo_atual} {valor2} = {resultado}")
-            print("==========================================")
-
-        except ZeroDivisionError:
-            print("⚠️ Erro: Divisão por zero!")
-            input("Pressione Enter para continuar...")
-            continue
-        except ValueError:
-            print("⚠️ Erro: Por favor, digite apenas números.")
-            input("Pressione Enter para continuar...")
-            continue
-
-        # Opção de Replay / Sair
-        print("\nDeseja realizar outra operação?")
-        print("(Digite 1 para SAIR ou qualquer outra tecla para CONTINUAR)")
-
-        comando_saida = input("Sua escolha: ")
-        if comando_saida == "1":
-            print("\nCalculadora encerrada. Até logo! 👋")
-            break
+            comando_saida = input("Sua escolha: ")
+            if comando_saida == "1":
+                print("\nCalculadora encerrada. Até logo! 👋")
+                break
+    except (KeyboardInterrupt, EOFError):
+        # Ctrl+C (KeyboardInterrupt) ou fim da entrada (EOFError, com Ctrl+Z e
+        # Enter no Windows ou Ctrl+D no Linux e no macOS) em qualquer input():
+        # um só lugar trata a saída, sem o stack trace no terminal.
+        print("\nCalculadora encerrada. Até logo! 👋")
 
 
 if __name__ == "__main__":

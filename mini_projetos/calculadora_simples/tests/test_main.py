@@ -164,3 +164,45 @@ def test_calculadora_continua_com_outra_tecla_e_so_sai_com_1(
     assert "RESULTADO: 5.0 + 3.0 = 8.0" in saida
     assert "RESULTADO: 5.0 - 3.0 = 2.0" in saida
     assert saida.count("Calculadora encerrada.") == 1
+
+
+# Cada caso para num pedido diferente: as respostas levam o loop até ele, e a
+# interrupção chega no input() seguinte.
+@pytest.mark.parametrize("excecao", [KeyboardInterrupt, EOFError])
+@pytest.mark.parametrize(
+    ("respostas", "pedido"),
+    [
+        ([], "Digite o número (1-5): "),
+        (["1"], "Digite o primeiro valor: "),
+        (["1", "5"], "Digite o segundo valor: "),
+        (["9"], "Pressione Enter..."),
+        (["4", "5", "0"], "Pressione Enter para continuar..."),
+        (["1", "abc"], "Pressione Enter para continuar..."),
+        (["1", "5", "3"], "Sua escolha: "),
+    ],
+)
+def test_calculadora_sai_sem_stack_trace_em_qualquer_pedido(
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    excecao: type[BaseException],
+    respostas: list[str],
+    pedido: str,
+) -> None:
+    """Ctrl+C ou fim da entrada em qualquer input() encerra com a despedida."""
+    pendentes = iter(respostas)
+    pedidos: list[str] = []
+
+    def ler(prompt: str = "") -> str:
+        pedidos.append(prompt)
+        try:
+            return next(pendentes)
+        except StopIteration:
+            raise excecao from None
+
+    monkeypatch.setattr("builtins.input", ler)
+
+    main.calculadora()
+
+    assert pedidos[-1] == pedido
+    assert len(pedidos) == len(respostas) + 1
+    assert capsys.readouterr().out.endswith("\nCalculadora encerrada. Até logo! 👋\n")
