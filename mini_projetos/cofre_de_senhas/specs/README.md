@@ -48,7 +48,7 @@ implementação, tarefa a tarefa --[portão de qualidade]--> concluído
 
 | Spec | Escopo | Status |
 |---|---|---|
-| [001-cofre-de-senhas](001-cofre-de-senhas/requirements.md) | O programa completo: as mesmas contas inventadas guardadas em quatro níveis (texto puro, Base64, AES-GCM com PBKDF2 de 1.000 iterações e AES-GCM com Argon2id), cada um atacado logo depois de guardado, com o ataque de dicionário da lista de 500 palpites, a estimativa do cofre de senha forte com a conta à vista e a adulteração de um byte que o AES-CTR deixa passar e o AES-GCM recusa; `cryptography` como única dependência de execução | em andamento |
+| [001-cofre-de-senhas](001-cofre-de-senhas/requirements.md) | O programa completo: as mesmas contas inventadas guardadas em quatro níveis (texto puro, Base64, AES-GCM com PBKDF2 de 1.000 iterações e AES-GCM com Argon2id), cada um atacado logo depois de guardado, com o ataque de dicionário da lista de 500 palpites, a estimativa do cofre de senha forte com a conta à vista e a adulteração de um byte que o AES-CTR deixa passar e o AES-GCM recusa; `cryptography` como única dependência de execução | concluído |
 
 ## Notas de manutenção
 

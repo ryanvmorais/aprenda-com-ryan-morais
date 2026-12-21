@@ -1,6 +1,6 @@
 ---
 feature: Cofre de senhas via terminal, em quatro níveis, cada um atacado e corrigido pelo seguinte
-status: em andamento
+status: concluído
 date: 2026-12-21
 related: []
 origin: concepção
