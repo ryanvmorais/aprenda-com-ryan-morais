@@ -158,3 +158,38 @@ animação e os arquivos da comunidade são conferidos à mão, antes de cada pu
 > Nota (2026-11-20): a conferência de impessoalidade passou a valer para o repositório inteiro
 > e fica na raiz, em `.github/scripts/conferir_impessoalidade.py`, que o CI roda a cada pull
 > request; o `tests/test_impessoalidade.py` saiu deste projeto.
+
+## Adendo (2026-12-21): saída com Ctrl+C e fim da entrada
+
+> Status do adendo: concluído (2026-12-21). O texto acima fica como está.
+
+**Contexto do adendo.** Apertar `Ctrl+C` em qualquer pedido da calculadora (a operação, os
+valores, o "Pressione Enter" ou a escolha de sair) encerra o programa com o stack trace do
+`KeyboardInterrupt`. O fim da entrada (`Ctrl+Z` e Enter no Windows, `Ctrl+D` no Linux e no
+macOS) faz o mesmo com o `EOFError`. Os outros mini-projetos do repositório tratam os dois
+casos e saem com uma despedida (issue #123).
+
+**Objetivos do adendo.**
+
+- Sair com a despedida do RF-06 quando o usuário interrompe qualquer pedido.
+
+**Não-objetivos do adendo.**
+
+- Os RF-01 a RF-08 ficam como estão, inclusive a saída digitando `1` (RF-06).
+- Os atalhos `iniciar_calculadora.bat` e `iniciar_calculadora.sh` ficam como estão.
+
+**Personas do adendo.** As da spec.
+
+### RF-09 — Sair sem stack trace com Ctrl+C ou fim da entrada
+
+- **Given** o programa espera uma resposta em qualquer pedido (a operação, o primeiro valor,
+  o segundo valor, o "Pressione Enter" depois de um aviso ou a escolha de sair)
+  **When** o usuário aperta `Ctrl+C` ou encerra a entrada
+  **Then** o programa imprime "Calculadora encerrada. Até logo! 👋" numa linha nova e
+  termina sem stack trace.
+
+### Testes do adendo
+
+- **RF-09**: coberto por `test_calculadora_sai_sem_stack_trace_em_qualquer_pedido`, com um
+  caso por pedido do loop (sete), cada um com `KeyboardInterrupt` e com `EOFError`. Cada
+  caso confere o pedido interrompido e a despedida no fim da saída.

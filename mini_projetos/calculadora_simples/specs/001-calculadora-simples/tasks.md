@@ -64,3 +64,18 @@ origin: engenharia reversa
   (`pip` → `uv`), tabela de tecnologias e seção de testes/qualidade. — RNF-03
 - [x] Portão final (clone limpo mental): `rm -rf .venv uv.lock && uv sync` do
   zero seguido da sequência `ruff → black → mypy → pytest` — todos verdes.
+
+## Adendo (2026-12-21): saída com Ctrl+C e fim da entrada
+
+> Status do adendo: concluído (2026-12-21). O texto acima fica como está.
+
+## Etapa 3 — Saída com Ctrl+C e fim da entrada
+
+- [x] `main.py`: `calculadora()` captura `KeyboardInterrupt` e `EOFError` em volta do loop e
+  sai com a despedida, sem stack trace. — RF-09, ADR-6
+- [x] `tests/test_main.py`: um caso por pedido do loop, com as duas interrupções, conferindo
+  o pedido interrompido e a despedida no fim. Visto falhando na `main`. — RF-09
+- [x] Conferência manual: `uv run main.py` com a entrada fechada no segundo valor sai com a
+  despedida e o código 0. — RF-09
+- [x] Portão de qualidade. — `ruff check --fix .` sem achados; `ruff format .` sem mudanças;
+  `mypy main.py tests` sem erros; `pytest` com 35 passed.
