@@ -6,11 +6,13 @@ nível 1 grava o texto das contas como está; o nível 2 o disfarça em Base64, 
 é codificação e se desfaz sem chave; o nível 3 o cifra com o AES-GCM, com a
 chave que o PBKDF2 deriva da senha mestra, e cai num ataque de dicionário
 porque a senha é fraca; o nível 4 troca o PBKDF2 pelo Argon2id, que torna cada
-palpite caro. Cada nível termina com o defeito que o derrubou e a peça que o
-nível seguinte troca no código. As contas e as senhas são inventadas e fixas no
-código: o programa não pede senha, não lê nem grava arquivo e não usa rede. Não
-é um gerenciador de senhas: mostra como um cofre é construído e por que cada
-versão cai.
+palpite caro, e mostra por que a cifra precisa conferir o arquivo: um byte
+trocado no AES-CTR muda uma senha sem aviso, e o AES-GCM recusa o arquivo.
+Cada nível termina com o defeito que o derrubou e a peça que o nível seguinte
+troca no código. As contas e as senhas são inventadas e fixas no código: o
+programa não pede senha, não lê nem grava arquivo e não usa rede. Não é um
+gerenciador de senhas: mostra como um cofre é construído e por que cada versão
+cai.
 
 ESTRUTURA DO CÓDIGO (BASEADA EM FUNÇÕES):
 1. TIPOS (Leitor, Relogio, Derivar, Avisar, Conta, Ataque): Os parâmetros
@@ -20,9 +22,11 @@ ESTRUTURA DO CÓDIGO (BASEADA EM FUNÇÕES):
 3. CONTAS (juntar_contas, separar_contas): As contas viram texto e voltam.
 4. COFRES (guardar_texto_puro, ler_texto_puro, guardar_base64,
    desfazer_base64, derivar_pbkdf2, derivar_argon2id, cifrar_gcm,
-   decifrar_gcm, trancar, abrir): O arquivo de cada nível e o caminho de volta.
-5. ATAQUES (montar_palpites, atacar, estimar, medir_palpite): A lista do
-   atacante, o ataque de dicionário e a medida do custo de um palpite.
+   decifrar_gcm, trancar, abrir, cifrar_ctr, decifrar_ctr): O arquivo de cada
+   nível e o caminho de volta.
+5. ATAQUES (montar_palpites, atacar, estimar, medir_palpite,
+   posicao_da_troca, adulterar): A lista do atacante, o ataque de dicionário,
+   a medida do custo de um palpite e o byte trocado no arquivo.
 6. TEXTOS (formatar_tempo, mostrar_bytes, cortar, listar_contas e as
    descrever_*): O resultado de cada opção, devolvido como texto.
 7. OPÇÕES (as opcao_*): O cofre de cada nível, montado e atacado.
@@ -42,7 +46,10 @@ from collections.abc import Callable
 from typing import NamedTuple
 
 from cryptography.exceptions import InvalidTag
+from cryptography.hazmat.primitives.ciphers import Cipher
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+from cryptography.hazmat.primitives.ciphers.algorithms import AES
+from cryptography.hazmat.primitives.ciphers.modes import CTR
 from cryptography.hazmat.primitives.kdf.argon2 import Argon2id
 
 # No Windows, stdout sem console UTF-8 (saída redirecionada/pipe, alguns
@@ -176,13 +183,20 @@ VIAS = 1
 TAMANHO_CHAVE = 32
 
 # Os bytes sorteados de cada cofre, em bytes. O sal faz a mesma senha mestra
-# dar outra chave em outro cofre; o IV faz o mesmo texto dar outro cifrado a
-# cada cifragem. Nenhum dos dois é segredo: viajam no começo do arquivo.
+# dar outra chave em outro cofre; o IV do AES-GCM e o nonce do AES-CTR fazem o
+# mesmo texto dar outro cifrado a cada cifragem. Nenhum deles é segredo:
+# viajam no começo do arquivo.
 TAMANHO_SAL = 16
 TAMANHO_IV = 12
+TAMANHO_NONCE = 16
 
 # Quantos palpites a estimativa mede, contra o cofre do Caio (ADR-6).
 PALPITES_MEDIDOS = 10
+
+# O caractere da senha do banco da Dora que a adulteração troca e o que ela põe
+# no lugar: o 4 de Lua-cheia-47 vira 9. Um caractere fixo dá sempre o mesmo
+# resultado, e nunca cai num separador (ADR-8).
+TROCA = ("4", "9")
 
 # As colunas de uma linha do programa, para o quadro caber num terminal
 # estreito. O Base64 do nível 2 é cortado nela (ADR-11).
@@ -194,6 +208,7 @@ OPCOES = [
     "Nível 2: Base64",
     "Nível 3: senha mestra fraca",
     "Nível 4: Argon2id",
+    "Nível 4: adulteração",
     "Sair",
 ]
 
@@ -406,6 +421,38 @@ def abrir(arquivo: bytes, senha: str, derivar: Derivar) -> list[Conta] | None:
     return ler_texto_puro(texto)
 
 
+def cifrar_ctr(texto: bytes, chave: bytes) -> bytes:
+    """Adulteração: cifra os bytes com o AES-CTR, com um nonce sorteado.
+
+    Args:
+        texto (bytes): Os bytes a cifrar.
+        chave (bytes): A chave, com `TAMANHO_CHAVE` bytes.
+
+    Returns:
+        bytes: O nonce seguido do cifrado, do mesmo tamanho do texto e sem
+            etiqueta de autenticação.
+    """
+    nonce = os.urandom(TAMANHO_NONCE)
+    cifrador = Cipher(AES(chave), CTR(nonce)).encryptor()
+    return nonce + cifrador.update(texto) + cifrador.finalize()
+
+
+def decifrar_ctr(arquivo: bytes, chave: bytes) -> bytes:
+    """Adulteração: decifra o arquivo de `cifrar_ctr`, sem conferir nada.
+
+    Args:
+        arquivo (bytes): O nonce seguido do cifrado.
+        chave (bytes): A chave, com `TAMANHO_CHAVE` bytes.
+
+    Returns:
+        bytes: Os bytes decifrados. Com a chave certa, um arquivo adulterado
+            também abre: o AES-CTR não tem como saber que ele mudou.
+    """
+    nonce, cifrado = arquivo[:TAMANHO_NONCE], arquivo[TAMANHO_NONCE:]
+    decifrador = Cipher(AES(chave), CTR(nonce)).decryptor()
+    return decifrador.update(cifrado) + decifrador.finalize()
+
+
 # ---------------------------------------------------------------------------
 # Ataques
 # ---------------------------------------------------------------------------
@@ -496,6 +543,44 @@ def medir_palpite(derivar: Derivar, relogio: Relogio) -> float:
     for _ in range(PALPITES_MEDIDOS):
         derivar("um palpite qualquer", sal)
     return (relogio() - inicio) / PALPITES_MEDIDOS
+
+
+def posicao_da_troca(cabecalho: int) -> int:
+    """Acha, no arquivo cifrado, o byte do caractere que a adulteração troca.
+
+    Args:
+        cabecalho (int): Os bytes antes do cifrado: `TAMANHO_IV` no AES-GCM ou
+            `TAMANHO_NONCE` no AES-CTR.
+
+    Returns:
+        int: A posição, no arquivo, do byte de `TROCA[0]` dentro da senha do
+            banco da Dora.
+    """
+    # A conta é feita em bytes, não em caracteres: o "â" de Girândola ocupa
+    # dois bytes no UTF-8. As duas cifras cifram byte a byte, sem mudar o
+    # tamanho, então o byte 40 do texto é o byte 40 do cifrado.
+    texto = guardar_texto_puro(CONTAS_DA_DORA)
+    senha = CONTAS_DA_DORA[0].senha.encode("utf-8")
+    return cabecalho + texto.index(senha) + senha.index(TROCA[0].encode("utf-8"))
+
+
+def adulterar(arquivo: bytes, posicao: int) -> bytes:
+    """Troca um byte do arquivo cifrado, sem conhecer a chave.
+
+    Args:
+        arquivo (bytes): O arquivo cifrado.
+        posicao (int): A posição do byte a trocar, de `posicao_da_troca`.
+
+    Returns:
+        bytes: Uma cópia do arquivo com aquele byte combinado por XOR com
+            `TROCA[0]` e `TROCA[1]`.
+    """
+    # O AES-CTR decifra cada byte com um XOR: cifrado ^ máscara = texto. Quem
+    # combina o cifrado com "4" ^ "9" faz o texto sair com "4" ^ "4" ^ "9", que
+    # é "9", sem saber a máscara nem a chave.
+    copia = bytearray(arquivo)
+    copia[posicao] ^= ord(TROCA[0]) ^ ord(TROCA[1])
+    return bytes(copia)
 
 
 # ---------------------------------------------------------------------------
@@ -703,6 +788,54 @@ def descrever_nivel_4(
     return "\n".join(linhas)
 
 
+def descrever_adulteracao(
+    intacto: bool,
+    ctr: list[Conta],
+    gcm: list[Conta] | None,
+    mudados: int,
+) -> str:
+    """Monta o resultado da adulteração: o AES-CTR engana, o AES-GCM recusa.
+
+    Args:
+        intacto (bool): Se as duas cifras abriram o arquivo antes da troca e
+            devolveram as contas guardadas.
+        ctr (list[Conta]): As contas que o AES-CTR abriu do arquivo trocado.
+        gcm (list[Conta] | None): As contas que o AES-GCM abriu do arquivo
+            trocado, ou `None` se ele o recusou.
+        mudados (int): Quantos bytes do arquivo do AES-GCM a troca mudou.
+
+    Returns:
+        str: A chave, o arquivo intacto, o byte trocado, o que cada cifra fez
+            com ele e a correção.
+    """
+    guardada = CONTAS_DA_DORA[0]
+    banco = ctr[0]
+    if intacto:
+        aberto = "✅ Arquivo intacto: o AES-CTR e o AES-GCM abrem."
+    else:
+        aberto = "❌ Arquivo intacto: as cifras não o abriram."
+    linhas = [
+        "🔑 Chave da senha da Dora, pelo Argon2id.",
+        aberto,
+        f"🔧 Um byte trocado: o {TROCA[0]} de {guardada.senha} vira {TROCA[1]}.",
+        "🚨 O AES-CTR abriu sem aviso:",
+        f"   {banco.nome}: {banco.senha} (era {guardada.senha})",
+    ]
+    if gcm is None:
+        quantos = "1 byte mudou" if mudados == 1 else f"{mudados} bytes mudaram"
+        linhas += [
+            f"🔒 O AES-GCM recusou: {quantos}, e a etiqueta",
+            "   de autenticação não bateu.",
+        ]
+    else:
+        linhas.append("🚨 O AES-GCM também abriu o arquivo trocado.")
+    linhas += [
+        "💡 O AES-GCM é a cifra dos níveis 3 e 4. O que a",
+        "   criptografia não resolve está no README.",
+    ]
+    return "\n".join(linhas)
+
+
 # ---------------------------------------------------------------------------
 # Opções
 # ---------------------------------------------------------------------------
@@ -779,6 +912,39 @@ def opcao_nivel_4(relogio: Relogio, avisar: Avisar, derivar: Derivar) -> str:
     return descrever_nivel_4(ataque, pbkdf2, argon2id, caio, palpites)
 
 
+def opcao_adulteracao(derivar: Derivar) -> str:
+    """Cifra as contas da Dora com o AES-CTR e o AES-GCM e troca um byte de cada.
+
+    Args:
+        derivar (Derivar): A derivação da chave: `derivar_argon2id` no
+            programa.
+
+    Returns:
+        str: O resultado de `descrever_adulteracao`.
+    """
+    # 1. Uma chave só, da senha da Dora, para as duas cifras: ela abre o
+    #    próprio arquivo com a senha certa (ADR-8).
+    chave = derivar(SENHA_DA_DORA, os.urandom(TAMANHO_SAL))
+    texto = guardar_texto_puro(CONTAS_DA_DORA)
+    arquivo_ctr = cifrar_ctr(texto, chave)
+    arquivo_gcm = cifrar_gcm(texto, chave)
+    intacto = (
+        decifrar_ctr(arquivo_ctr, chave) == texto
+        and decifrar_gcm(arquivo_gcm, chave) == texto
+    )
+    # 2. O mesmo caractere trocado nos dois arquivos, sem usar a chave.
+    trocado_ctr = adulterar(arquivo_ctr, posicao_da_troca(TAMANHO_NONCE))
+    trocado_gcm = adulterar(arquivo_gcm, posicao_da_troca(TAMANHO_IV))
+    mudados = sum(
+        antes != depois for antes, depois in zip(arquivo_gcm, trocado_gcm, strict=True)
+    )
+    # 3. Cada cifra abre o arquivo trocado com a chave certa.
+    ctr = ler_texto_puro(decifrar_ctr(trocado_ctr, chave))
+    aberto_gcm = decifrar_gcm(trocado_gcm, chave)
+    gcm = None if aberto_gcm is None else ler_texto_puro(aberto_gcm)
+    return descrever_adulteracao(intacto, ctr, gcm, mudados)
+
+
 # ---------------------------------------------------------------------------
 # Interface
 # ---------------------------------------------------------------------------
@@ -842,8 +1008,9 @@ def main(
         ler (Leitor, optional): Função que lê o teclado. Padrão: `input`.
         relogio (Relogio, optional): Função que devolve o instante atual.
             Padrão: `time.perf_counter`, o relógio de medir intervalos.
-        derivar (Derivar, optional): A derivação de chave do nível 4. Padrão:
-            `derivar_argon2id`; os testes passam um Argon2id mais barato.
+        derivar (Derivar, optional): A derivação de chave do nível 4 e da
+            adulteração. Padrão: `derivar_argon2id`; os testes passam um
+            Argon2id mais barato.
     """
     resultado = ""
     try:
@@ -863,6 +1030,8 @@ def main(
             elif escolha == "4":
                 resultado = opcao_nivel_4(relogio, mostrar_progresso, derivar)
             elif escolha == "5":
+                resultado = opcao_adulteracao(derivar)
+            elif escolha == "6":
                 break
             else:
                 resultado = f"❌ Opção inválida. Digite um número de 1 a {len(OPCOES)}."

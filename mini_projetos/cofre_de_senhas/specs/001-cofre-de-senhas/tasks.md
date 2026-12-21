@@ -115,14 +115,14 @@ PR: 2 de 4, junto com a Etapa 2 (#117).
 ## Etapa 4 — Nível 4: a adulteração
 
 Bloqueada por: Etapa 3.
-PR: 3 de 4.
+PR: 3 de 4 (#118).
 
-- [ ] `main.py`: as constantes `TAMANHO_NONCE` e `TROCA`, `cifrar_ctr(texto, chave)`,
+- [x] `main.py`: as constantes `TAMANHO_NONCE` e `TROCA`, `cifrar_ctr(texto, chave)`,
       `decifrar_ctr(arquivo, chave)`, `posicao_da_troca(cabecalho)` e
       `adulterar(arquivo, posicao)`. — RF-08, RNF-08, ADR-8
-- [ ] `main.py`: `descrever_adulteracao(...)` e `opcao_adulteracao(derivar)`, com a opção em
+- [x] `main.py`: `descrever_adulteracao(...)` e `opcao_adulteracao(derivar)`, com a opção em
       `OPCOES` e em `main()`. — RF-01, RF-03, RF-08, RNF-03
-- [ ] `tests/test_main.py`: casos de `posicao_da_troca` (o byte do `4` nos dois cabeçalhos), de
+- [x] `tests/test_main.py`: casos de `posicao_da_troca` (o byte do `4` nos dois cabeçalhos), de
       `adulterar` (só aquele byte muda), do AES-CTR (abre o intacto; abre o adulterado com
       `Lua-cheia-97` e as outras contas iguais), do AES-GCM (abre o intacto, que é o controle;
       recusa o adulterado com a chave certa), de `descrever_adulteracao` e da opção 5 em `main()`,
@@ -132,7 +132,7 @@ PR: 3 de 4.
       ao Argon2id; a limpeza de tela a cada volta; a saída redirecionada para arquivo sem
       `UnicodeEncodeError`; e o `git status` limpo depois da sessão, sem arquivo criado. — RF-01 a
       RF-09, RNF-02, RNF-04, RNF-05, RNF-07
-- [ ] Portão de qualidade. —
+- [x] Portão de qualidade. — ruff check, ruff format --check e mypy verdes; 110 passed.
 
 ## Etapa 5 — Documentação do projeto
 
