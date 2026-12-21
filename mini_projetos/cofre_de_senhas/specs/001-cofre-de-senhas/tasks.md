@@ -1,6 +1,6 @@
 ---
 feature: Cofre de senhas via terminal, em quatro níveis, cada um atacado e corrigido pelo seguinte
-status: aprovado
+status: em andamento
 date: 2026-12-21
 related:
   - 001-cofre-de-senhas/requirements.md
@@ -69,18 +69,18 @@ PR: 1 de 4.
 Bloqueada por: Etapa 1.
 PR: 2 de 4, junto com a Etapa 3.
 
-- [ ] `main.py`: as constantes `SENHA_DA_DORA`, `PALAVRAS`, `FINAIS`, `ITERACOES`,
+- [x] `main.py`: as constantes `SENHA_DA_DORA`, `PALAVRAS`, `FINAIS`, `ITERACOES`,
       `TAMANHO_CHAVE`, `TAMANHO_SAL` e `TAMANHO_IV`, as 100 palavras copiadas da lista do
       `design.md`, e a `NamedTuple` `Ataque`. — RF-06, RNF-08, ADR-1, ADR-5
-- [ ] `main.py`: `derivar_pbkdf2(senha, sal)`, `cifrar_gcm(texto, chave)`,
+- [x] `main.py`: `derivar_pbkdf2(senha, sal)`, `cifrar_gcm(texto, chave)`,
       `decifrar_gcm(arquivo, chave)`, `trancar(contas, senha, derivar)` e
       `abrir(arquivo, senha, derivar)`. — RF-06, RNF-08, ADR-3, ADR-4
-- [ ] `main.py`: `montar_palpites()` e `atacar(arquivo, derivar, palpites, relogio, avisar)`. —
+- [x] `main.py`: `montar_palpites()` e `atacar(arquivo, derivar, palpites, relogio, avisar)`. —
       RF-06, ADR-5, ADR-7
-- [ ] `main.py`: `mostrar_bytes(arquivo)`, `mostrar_progresso(atual, total)`,
+- [x] `main.py`: `mostrar_bytes(arquivo)`, `mostrar_progresso(atual, total)`,
       `descrever_nivel_3(arquivo, ataque)` e `opcao_nivel_3(relogio)`; a opção entra em `OPCOES` e
       no `if`/`elif` de `main()`. — RF-01, RF-03, RF-06, ADR-3, ADR-7
-- [ ] `tests/test_main.py`: casos de `derivar_pbkdf2` (mesma chave para a mesma senha e o mesmo
+- [x] `tests/test_main.py`: casos de `derivar_pbkdf2` (mesma chave para a mesma senha e o mesmo
       sal, outra para outro sal), de `trancar` e `abrir` (o arquivo sem a senha mestra nem as
       senhas e o controle que o abre com a senha certa, sal e IV diferentes a cada cofre, a senha
       errada recusada), de `montar_palpites` (500 palpites, os finais por fora, `girassol123` no
@@ -88,29 +88,29 @@ PR: 2 de 4, junto com a Etapa 3.
       lista não abre, com o controle da Dora), de `mostrar_bytes`, de `descrever_nivel_3` e da
       opção 3 em `main()`; as constantes do PBKDF2 contra o RNF-08; a allow-list do teste do `ast`
       ganha o `hashlib` e o `cryptography`. — RF-03, RF-06, RNF-07, RNF-08
-- [ ] Portão de qualidade. —
+- [x] Portão de qualidade. — rodado junto com o da Etapa 3, no mesmo PR.
 
 ## Etapa 3 — Nível 4: o Argon2id e a estimativa
 
 Bloqueada por: Etapa 2.
 PR: 2 de 4, junto com a Etapa 2.
 
-- [ ] `main.py`: as constantes `SENHA_DO_CAIO`, `CONTAS_DO_CAIO`, `MEMORIA_KIB`, `PASSADAS`, `VIAS`
+- [x] `main.py`: as constantes `SENHA_DO_CAIO`, `CONTAS_DO_CAIO`, `MEMORIA_KIB`, `PASSADAS`, `VIAS`
       e `PALPITES_MEDIDOS`. — RF-07, RNF-08, RNF-10, ADR-6
-- [ ] `main.py`: `derivar_argon2id(senha, sal)`, `estimar(arquivo, derivar, palpites, relogio)` e
+- [x] `main.py`: `derivar_argon2id(senha, sal)`, `estimar(arquivo, derivar, palpites, relogio)` e
       `medir_palpite(derivar, relogio)`. — RF-07, RNF-08, RNF-09, ADR-4, ADR-6
-- [ ] `main.py`: `descrever_nivel_4(...)`, com o palpite que abriu, os tempos de um palpite com o
+- [x] `main.py`: `descrever_nivel_4(...)`, com o palpite que abriu, os tempos de um palpite com o
       PBKDF2 e com o Argon2id, quantas vezes o segundo é mais lento, a memória, a estimativa do
       Caio com a conta à vista e o defeito e a correção; `opcao_nivel_4(relogio, avisar, derivar)`,
       com a opção em `OPCOES` e em `main()`, que ganha o parâmetro `derivar` com
       `derivar_argon2id` como padrão. — RF-01, RF-03, RF-07, RNF-09, ADR-4, ADR-6
-- [ ] `tests/test_main.py`: a fixture do Argon2id de custo mínimo; casos de `derivar_argon2id` (um
+- [x] `tests/test_main.py`: a fixture do Argon2id de custo mínimo; casos de `derivar_argon2id` (um
       cofre trancado e aberto com os parâmetros reais e a senha certa), de `atacar` com o Argon2id
       (abre no palpite 237), do cofre do Caio (a lista inteira não o abre, com o controle da Dora),
       de `estimar` (a conta exata com o relógio falso), de `descrever_nivel_4` e da opção 4 em
       `main()`, inclusive o Ctrl+C no meio do ataque; as constantes do Argon2id contra o RNF-08. —
       RF-03, RF-07, RNF-04, RNF-06, RNF-08, RNF-09
-- [ ] Portão de qualidade. —
+- [x] Portão de qualidade. — ruff check, ruff format --check e mypy verdes; 96 passed.
 
 ## Etapa 4 — Nível 4: a adulteração
 
