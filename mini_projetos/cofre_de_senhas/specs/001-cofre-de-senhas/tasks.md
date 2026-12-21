@@ -20,31 +20,31 @@ novo é visto falhando uma vez, com a linha que ele guarda desfeita, antes do `[
 Bloqueada por: nenhuma.
 PR: 1 de 4.
 
-- [ ] `pyproject.toml`: manifesto gerenciado pelo `uv`, no formato do manifesto da `cifra_de_cesar`
+- [x] `pyproject.toml`: manifesto gerenciado pelo `uv`, no formato do manifesto da `cifra_de_cesar`
       (`requires-python = ">=3.12"`, `package = false`, `exclude-newer = "7 days"`), com
       `cryptography>=51.0.1` em `dependencies`, num comentário que diz por que é a única, e o
       grupo `dev` (ruff, mypy, pytest) nos mesmos pisos dela. `uv lock` gera o `uv.lock`. —
       RNF-01, ADR-9
-- [ ] `tests/__init__.py`: vazio, como nos outros mini-projetos. — RNF-11
-- [ ] `main.py`: docstring do módulo com a estrutura do código, reconfiguração de `sys.stdout` para
+- [x] `tests/__init__.py`: vazio, como nos outros mini-projetos. — RNF-11
+- [x] `main.py`: docstring do módulo com a estrutura do código, reconfiguração de `sys.stdout` para
       UTF-8 no import, os apelidos `Leitor`, `Relogio`, `Derivar` e `Avisar`, a `NamedTuple`
       `Conta`, as constantes `CONTAS_DA_DORA`, `SEPARADOR`, `LARGURA` e `OPCOES` (com Nível 1,
       Nível 2 e Sair; as outras opções entram nas etapas delas). — RF-01, RNF-05, RNF-06, RNF-10,
       ADR-1, ADR-13
-- [ ] `main.py`: `juntar_contas(contas)` e `separar_contas(texto)`. — RF-04, RF-05, ADR-2
-- [ ] `main.py`: `guardar_texto_puro(contas)`, `ler_texto_puro(arquivo)`, `guardar_base64(contas)`
+- [x] `main.py`: `juntar_contas(contas)` e `separar_contas(texto)`. — RF-04, RF-05, ADR-2
+- [x] `main.py`: `guardar_texto_puro(contas)`, `ler_texto_puro(arquivo)`, `guardar_base64(contas)`
       e `desfazer_base64(arquivo)`. — RF-04, RF-05
-- [ ] `main.py`: `formatar_tempo(segundos)`, `cortar(linha)` e `listar_contas(contas)`. — RF-05,
+- [x] `main.py`: `formatar_tempo(segundos)`, `cortar(linha)` e `listar_contas(contas)`. — RF-05,
       RNF-09, ADR-10, ADR-11
-- [ ] `main.py`: `descrever_nivel_1(arquivo)` e `descrever_nivel_2(arquivo, contas, segundos)`,
+- [x] `main.py`: `descrever_nivel_1(arquivo)` e `descrever_nivel_2(arquivo, contas, segundos)`,
       terminados pelo defeito e pela correção, e `opcao_nivel_1()` e `opcao_nivel_2(relogio)`. —
       RF-03, RF-04, RF-05, RNF-09
-- [ ] `main.py`: `limpar_tela()` com `os.system`, `exibir_tela(resultado)` e
+- [x] `main.py`: `limpar_tela()` com `os.system`, `exibir_tela(resultado)` e
       `main(ler, relogio)`, com `ler=input` e `relogio=time.perf_counter` como padrão, o laço do
       menu, a opção inválida, o Sair e o `try`/`except (KeyboardInterrupt, EOFError)` com a
       despedida. Guard `if __name__ == "__main__"` chamando `main()`. — RF-01, RF-02, RF-09,
       RNF-03, RNF-04, RNF-06, ADR-12, ADR-13, ADR-14
-- [ ] `tests/test_main.py`: fixture `autouse` que substitui `limpar_tela`, o `LeitorFalso` e o
+- [x] `tests/test_main.py`: fixture `autouse` que substitui `limpar_tela`, o `LeitorFalso` e o
       relógio falso; casos de `juntar_contas` e `separar_contas` (ida e volta, nenhum campo com o
       separador), dos níveis 1 e 2 (o arquivo do 1 com as quatro senhas legíveis, o do 2 sem
       nenhuma, a decodificação sem chave), de `formatar_tempo` (abaixo de 0,1 ms, em ms, em s, a
@@ -54,15 +54,15 @@ PR: 1 de 4.
       por `EOFError`). Um teste com o módulo `ast` confere a allow-list dos `import`, a ausência de
       `open` e de `sys.argv` e o `input` só como padrão do `ler`, com o controle de cada forma
       recusada. — RF-01 a RF-05, RF-09, RNF-03 a RNF-07, RNF-10
-- [ ] `iniciar_cofre.bat` e `iniciar_cofre.sh`: no formato dos atalhos da `cifra_de_cesar`,
+- [x] `iniciar_cofre.bat` e `iniciar_cofre.sh`: no formato dos atalhos da `cifra_de_cesar`,
       rodando `uv run main.py` e, sem o `uv`, terminando com a mensagem de como instalá-lo, sem cair
       no Python do sistema. — RNF-02
-- [ ] `../../.github/workflows/ci.yml` e `../../.github/workflows/pip-audit.yml`: acrescenta
+- [x] `../../.github/workflows/ci.yml` e `../../.github/workflows/pip-audit.yml`: acrescenta
       `cofre_de_senhas` à matriz `projeto` e atualiza a contagem de projetos citada no comentário
       do cache. `../../.github/dependabot.yml`: entrada `uv` para `/mini_projetos/cofre_de_senhas`,
       no formato das outras, com o comentário de que ela cobre a dependência de execução. — RNF-01,
       RNF-11
-- [ ] Portão de qualidade. —
+- [x] Portão de qualidade. —
 
 ## Etapa 2 — Nível 3: AES-GCM e o ataque de dicionário
 
