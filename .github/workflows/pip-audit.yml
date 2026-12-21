@@ -46,6 +46,7 @@ jobs:
           - adivinhe_o_numero
           - calculadora_simples
           - cifra_de_cesar
+          - cofre_de_senhas
           - gerador_de_senhas
           - jogo_da_cobrinha
           - jogo_da_forca
@@ -61,7 +62,7 @@ jobs:
           # Nenhum passo seguinte precisa do token do GitHub; ele não fica no disco.
           persist-credentials: false
 
-      # Mesmo motivo do ci.yml: sem o sufixo, os 11 jobs disputam a mesma chave de cache.
+      # Mesmo motivo do ci.yml: sem o sufixo, os 12 jobs disputam a mesma chave de cache.
       - name: Instala o uv
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
