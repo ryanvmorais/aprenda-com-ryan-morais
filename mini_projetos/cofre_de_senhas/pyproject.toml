@@ -1,0 +1,65 @@
+# =============================================================================
+# Configuração do projeto (PEP 621) — gerenciado com uv.
+#
+#   [project]                 metadados (projeto didático, uma dependência)
+#   [dependency-groups] dev   ferramentas de qualidade (uv instala por padrão)
+#   [tool.*]                  config de ruff, mypy e pytest
+#
+# As versões exatas ficam travadas no uv.lock (gerado por `uv lock`). Commite
+# pyproject.toml e uv.lock juntos.
+# =============================================================================
+
+[project]
+name = "cofre-de-senhas"
+version = "0.1.0"
+description = "Cofre de senhas em Python — exercício educacional em quatro níveis: texto puro, Base64, AES-GCM com PBKDF2 e com Argon2id, cada um atacado e corrigido pelo seguinte."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "Ryan Morais" }]
+dependencies = [
+    # A única dependência de execução: o AES-GCM, o AES-CTR e o Argon2id não
+    # existem na biblioteca padrão, e o `cryptography` traz os três num pacote
+    # só, com o OpenSSL já incluído nas wheels. O PBKDF2 e o Base64 vêm da
+    # biblioteca padrão (`hashlib` e `base64`).
+    "cryptography>=51.0.1",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17.7",
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+]
+
+[tool.uv]
+# Script educacional, não uma lib a ser empacotada/instalada como pacote.
+package = false
+# Carência de 7 dias para versões novas (mesmo prazo do cooldown do Dependabot):
+# um pacote sequestrado costuma ser retirado do PyPI antes disso.
+exclude-newer = "7 days"
+
+# --- Linter e formatador (substituem flake8, isort e black) ---
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+# E/W = pycodestyle, F = pyflakes, I = isort, UP = pyupgrade
+select = ["E", "W", "F", "I", "UP"]
+
+[tool.ruff.format]
+# O Markdown fica como está: os blocos de código das specs são esboços.
+exclude = ["*.md"]
+
+# --- Type checker ---
+[tool.mypy]
+python_version = "3.12"  # confere contra o piso do projeto, não o Python que roda
+strict = true  # o conjunto mais rigoroso de checagens
+files = ["main.py", "tests"]  # o que `uv run mypy` confere sem argumentos
+
+# --- Testes ---
+[tool.pytest.ini_options]
+addopts = "-ra -q"  # -ra: resumo de falhas e pulos no fim; -q: saída enxuta
+testpaths = ["tests"]  # procura testes só aqui, sem varrer o .venv
+pythonpath = ["."]  # permite `import main` sem empacotar o projeto
