@@ -44,18 +44,25 @@ from main import (
     SEPARADOR,
     TAMANHO_CHAVE,
     TAMANHO_IV,
+    TAMANHO_NONCE,
     TAMANHO_SAL,
+    TROCA,
     VIAS,
     Ataque,
     Conta,
     Derivar,
     Relogio,
     abrir,
+    adulterar,
     atacar,
+    cifrar_ctr,
+    cifrar_gcm,
     cortar,
+    decifrar_ctr,
     decifrar_gcm,
     derivar_argon2id,
     derivar_pbkdf2,
+    descrever_adulteracao,
     descrever_nivel_1,
     descrever_nivel_2,
     descrever_nivel_3,
@@ -74,10 +81,12 @@ from main import (
     montar_palpites,
     mostrar_bytes,
     mostrar_progresso,
+    opcao_adulteracao,
     opcao_nivel_1,
     opcao_nivel_2,
     opcao_nivel_3,
     opcao_nivel_4,
+    posicao_da_troca,
     separar_contas,
     trancar,
 )
@@ -573,6 +582,80 @@ def test_medir_palpite_deriva_dez_chaves_e_devolve_a_media(
 
 
 # ---------------------------------------------------------------------------
+# Adulteração
+# ---------------------------------------------------------------------------
+
+
+# Uma chave qualquer de 32 bytes: a troca do byte não depende de qual é.
+CHAVE = bytes(range(32))
+
+# As contas da Dora como o AES-CTR as abre do arquivo trocado: só a senha do
+# banco muda.
+CONTAS_TROCADAS = [
+    CONTAS_DA_DORA[0]._replace(senha="Lua-cheia-97"),
+    *CONTAS_DA_DORA[1:],
+]
+
+
+def test_o_nonce_do_aes_ctr_e_a_troca_sao_os_do_design() -> None:
+    assert TAMANHO_NONCE == 16
+    assert TROCA == ("4", "9")
+
+
+@pytest.mark.parametrize(
+    ("cabecalho", "posicao"), [(TAMANHO_IV, 52), (TAMANHO_NONCE, 56)]
+)
+def test_posicao_da_troca_aponta_o_4_da_senha_do_banco(
+    cabecalho: int, posicao: int
+) -> None:
+    # A conta é em bytes: o "â" de Girândola ocupa dois, e o 4 é o byte 40.
+    assert posicao_da_troca(cabecalho) == posicao
+    arquivo = bytes(cabecalho) + guardar_texto_puro(CONTAS_DA_DORA)
+    assert arquivo[posicao] == ord("4")
+
+
+def test_adulterar_muda_so_aquele_byte_pelo_xor_do_4_com_o_9() -> None:
+    # Bytes todos diferentes de zero, para o XOR não se confundir com um valor
+    # fixo posto no lugar.
+    arquivo = bytes(range(1, 101))
+    trocado = adulterar(arquivo, 52)
+    assert len(trocado) == len(arquivo)
+    assert trocado[:52] == arquivo[:52]
+    assert trocado[53:] == arquivo[53:]
+    assert trocado[52] == arquivo[52] ^ ord("4") ^ ord("9")
+
+
+def test_arquivo_do_aes_ctr_e_o_nonce_e_o_cifrado_sem_etiqueta() -> None:
+    texto = guardar_texto_puro(CONTAS_DA_DORA)
+    arquivo = cifrar_ctr(texto, CHAVE)
+    # 16 de nonce e os 169 bytes do texto cifrados, sem nada no fim.
+    assert len(arquivo) == 185
+    assert decifrar_ctr(arquivo, CHAVE) == texto
+
+
+def test_cada_cifragem_do_aes_ctr_sorteia_outro_nonce() -> None:
+    texto = guardar_texto_puro(CONTAS_DA_DORA)
+    assert cifrar_ctr(texto, CHAVE)[:16] != cifrar_ctr(texto, CHAVE)[:16]
+
+
+def test_o_aes_ctr_abre_o_arquivo_trocado_com_a_senha_do_banco_mudada() -> None:
+    arquivo = cifrar_ctr(guardar_texto_puro(CONTAS_DA_DORA), CHAVE)
+    # O controle: o arquivo intacto abre com as contas guardadas.
+    assert ler_texto_puro(decifrar_ctr(arquivo, CHAVE)) == CONTAS_DA_DORA
+    trocado = adulterar(arquivo, posicao_da_troca(TAMANHO_NONCE))
+    assert ler_texto_puro(decifrar_ctr(trocado, CHAVE)) == CONTAS_TROCADAS
+
+
+def test_o_aes_gcm_recusa_o_arquivo_trocado_com_a_chave_certa() -> None:
+    texto = guardar_texto_puro(CONTAS_DA_DORA)
+    arquivo = cifrar_gcm(texto, CHAVE)
+    # O controle: o mesmo arquivo, antes da troca, abre com a mesma chave.
+    assert decifrar_gcm(arquivo, CHAVE) == texto
+    trocado = adulterar(arquivo, posicao_da_troca(TAMANHO_IV))
+    assert decifrar_gcm(trocado, CHAVE) is None
+
+
+# ---------------------------------------------------------------------------
 # Textos
 # ---------------------------------------------------------------------------
 
@@ -719,6 +802,43 @@ def test_descrever_nivel_4_quando_nenhum_palpite_abre_o_cofre_da_dora() -> None:
     assert texto.splitlines()[0] == "🔒 Cofre da Dora: nenhum palpite abriu, em 16,0 s."
 
 
+# O fim do resultado da adulteração: a cifra dos níveis 3 e 4 e o README.
+FIM_DA_ADULTERACAO = [
+    "💡 O AES-GCM é a cifra dos níveis 3 e 4. O que a",
+    "   criptografia não resolve está no README.",
+]
+
+
+def test_descrever_adulteracao_mostra_o_ctr_enganado_e_o_gcm_recusando() -> None:
+    assert descrever_adulteracao(True, CONTAS_TROCADAS, None, 1).splitlines() == [
+        "🔑 Chave da senha da Dora, pelo Argon2id.",
+        "✅ Arquivo intacto: o AES-CTR e o AES-GCM abrem.",
+        "🔧 Um byte trocado: o 4 de Lua-cheia-47 vira 9.",
+        "🚨 O AES-CTR abriu sem aviso:",
+        "   Banco Girândola: Lua-cheia-97 (era Lua-cheia-47)",
+        "🔒 O AES-GCM recusou: 1 byte mudou, e a etiqueta",
+        "   de autenticação não bateu.",
+        *FIM_DA_ADULTERACAO,
+    ]
+
+
+def test_descrever_adulteracao_diz_o_que_as_cifras_devolveram() -> None:
+    # O texto segue o que as cifras fizeram, não o resultado esperado.
+    linhas = descrever_adulteracao(
+        False, CONTAS_TROCADAS, CONTAS_TROCADAS, 1
+    ).splitlines()
+    assert linhas[1] == "❌ Arquivo intacto: as cifras não o abriram."
+    assert linhas[5:] == [
+        "🚨 O AES-GCM também abriu o arquivo trocado.",
+        *FIM_DA_ADULTERACAO,
+    ]
+
+
+def test_descrever_adulteracao_conta_os_bytes_mudados_no_plural() -> None:
+    linhas = descrever_adulteracao(True, CONTAS_TROCADAS, None, 3).splitlines()
+    assert linhas[5] == "🔒 O AES-GCM recusou: 3 bytes mudaram, e a etiqueta"
+
+
 @pytest.mark.parametrize(
     ("montar", "defeito", "correcao"),
     [
@@ -819,6 +939,21 @@ def test_opcao_nivel_4_ataca_com_a_derivacao_recebida(
     assert derivar.chamadas == 2 + 237 + 10 + 10
 
 
+def test_opcao_adulteracao_mostra_o_ctr_enganado_e_o_gcm_recusando(
+    argon2id_minimo: Derivar,
+) -> None:
+    texto = opcao_adulteracao(argon2id_minimo)
+    assert texto == descrever_adulteracao(True, CONTAS_TROCADAS, None, 1)
+
+
+def test_opcao_adulteracao_deriva_uma_chave_com_a_derivacao_recebida(
+    argon2id_minimo: Derivar,
+) -> None:
+    derivar = DerivarQueConta(argon2id_minimo)
+    opcao_adulteracao(derivar)
+    assert derivar.chamadas == 1
+
+
 # ---------------------------------------------------------------------------
 # Largura das linhas
 # ---------------------------------------------------------------------------
@@ -846,6 +981,9 @@ def textos_do_programa() -> list[str]:
         # PBKDF2, sim.
         descrever_nivel_4(fechado, 0.00004, 0.0001, 0.0001, [*palpites, SENHA_DO_CAIO]),
         descrever_nivel_4(aberto, 0.0003, 0.9999, 0.9999, palpites),
+        descrever_adulteracao(True, CONTAS_TROCADAS, None, 1),
+        descrever_adulteracao(True, CONTAS_TROCADAS, None, 99),
+        descrever_adulteracao(False, CONTAS_TROCADAS, CONTAS_TROCADAS, 1),
         f"❌ Opção inválida. Digite um número de 1 a {len(OPCOES)}.",
     ]
 
@@ -898,21 +1036,22 @@ def ultima_tela(saida: str) -> str:
 
 
 def test_main_primeira_tela_sem_resultado(capsys: pytest.CaptureFixture[str]) -> None:
-    main(LeitorFalso("5"))
+    main(LeitorFalso("6"))
     assert capsys.readouterr().out.startswith(
         f"{TITULO}\n\n"
         "1 : Nível 1: texto puro\n"
         "2 : Nível 2: Base64\n"
         "3 : Nível 3: senha mestra fraca\n"
         "4 : Nível 4: Argon2id\n"
-        "5 : Sair\n\n"
+        "5 : Nível 4: adulteração\n"
+        "6 : Sair\n\n"
     )
 
 
 def test_main_mostra_titulo_resultado_e_menu_nessa_ordem(
     capsys: pytest.CaptureFixture[str],
 ) -> None:
-    ler = LeitorFalso("1", "5")
+    ler = LeitorFalso("1", "6")
     main(ler)
     tela = ultima_tela(capsys.readouterr().out)
     assert tela.startswith(
@@ -931,6 +1070,7 @@ def test_main_mostra_titulo_resultado_e_menu_nessa_ordem(
             lambda: opcao_nivel_2(relogio_falso(*INSTANTES_DO_NIVEL_2)),
         ),
         ("4", INSTANTES_DO_NIVEL_4, nivel_4_barato),
+        ("5", (), lambda: opcao_adulteracao(argon2id_com(MEMORIA_MINIMA_KIB, 1))),
     ],
 )
 def test_main_mostra_o_resultado_de_cada_opcao(
@@ -940,14 +1080,14 @@ def test_main_mostra_o_resultado_de_cada_opcao(
     instantes: tuple[float, ...],
     montar: Callable[[], str],
 ) -> None:
-    main(LeitorFalso(escolha, "5"), relogio_falso(*instantes), argon2id_minimo)
+    main(LeitorFalso(escolha, "6"), relogio_falso(*instantes), argon2id_minimo)
     tela = ultima_tela(capsys.readouterr().out)
     assert f"\n\n{montar()}\n\n1 : Nível 1: texto puro" in tela
 
 
 def test_main_mostra_o_nivel_3(capsys: pytest.CaptureFixture[str]) -> None:
     # O arquivo cifrado muda a cada volta, então a tela não se compara inteira.
-    main(LeitorFalso("3", "5"), relogio_falso(*INSTANTES_DO_NIVEL_3))
+    main(LeitorFalso("3", "6"), relogio_falso(*INSTANTES_DO_NIVEL_3))
     tela = ultima_tela(capsys.readouterr().out)
     assert "\n\n🔒 O arquivo cifrado (213 bytes):\n" in tela
     assert "\n🔓 Aberto no palpite 237, em 81,4 ms.\n" in tela
@@ -957,7 +1097,7 @@ def test_main_mostra_o_nivel_3(capsys: pytest.CaptureFixture[str]) -> None:
 def test_main_mostra_o_contador_durante_o_ataque_ao_argon2id(
     capsys: pytest.CaptureFixture[str], argon2id_minimo: Derivar
 ) -> None:
-    main(LeitorFalso("4", "5"), relogio_falso(*INSTANTES_DO_NIVEL_4), argon2id_minimo)
+    main(LeitorFalso("4", "6"), relogio_falso(*INSTANTES_DO_NIVEL_4), argon2id_minimo)
     saida = capsys.readouterr().out
     # O contador sai entre o pedido do menu e a tela seguinte.
     contador = saida[saida.index("\r") : saida.rindex(TITULO)]
@@ -966,19 +1106,19 @@ def test_main_mostra_o_contador_durante_o_ataque_ao_argon2id(
     ]
 
 
-@pytest.mark.parametrize("entrada", ["", "0", "6", "9", "abc", "1.5", "٣", "x" * 500])
+@pytest.mark.parametrize("entrada", ["", "0", "7", "9", "abc", "1.5", "٣", "x" * 500])
 def test_main_recusa_a_opcao_invalida(
     capsys: pytest.CaptureFixture[str], entrada: str
 ) -> None:
-    main(LeitorFalso(entrada, "5"))
+    main(LeitorFalso(entrada, "6"))
     tela = ultima_tela(capsys.readouterr().out)
-    assert "❌ Opção inválida. Digite um número de 1 a 5." in tela
+    assert "❌ Opção inválida. Digite um número de 1 a 6." in tela
 
 
 def test_main_limpa_a_tela_a_cada_volta(
     capsys: pytest.CaptureFixture[str], limpezas: list[None]
 ) -> None:
-    main(LeitorFalso("x", "1", "5"))
+    main(LeitorFalso("x", "1", "6"))
     assert len(limpezas) == 3
     assert capsys.readouterr().out.count(TITULO) == 3
 
@@ -986,14 +1126,14 @@ def test_main_limpa_a_tela_a_cada_volta(
 def test_main_o_resultado_some_na_volta_seguinte(
     capsys: pytest.CaptureFixture[str],
 ) -> None:
-    main(LeitorFalso("1", "x", "5"))
+    main(LeitorFalso("1", "x", "6"))
     tela = ultima_tela(capsys.readouterr().out)
     assert "Lua-cheia-47" not in tela
 
 
 def test_main_sai_pelo_menu_com_despedida(capsys: pytest.CaptureFixture[str]) -> None:
-    main(LeitorFalso("5"))
-    assert capsys.readouterr().out.endswith("5 : Sair\n\n" + DESPEDIDA)
+    main(LeitorFalso("6"))
+    assert capsys.readouterr().out.endswith("6 : Sair\n\n" + DESPEDIDA)
 
 
 @pytest.mark.parametrize("excecao", [KeyboardInterrupt, EOFError])
@@ -1045,13 +1185,16 @@ def test_main_ataca_o_nivel_4_com_o_argon2id_real() -> None:
 
 
 # Os módulos que o `main.py` pode importar: nenhum de rede, de arquivo ou de
-# processo. Do `cryptography`, só os três de que os cofres precisam.
+# processo. Do `cryptography`, só os de que os cofres e a adulteração precisam.
 MODULOS_PREVISTOS = {
     "__future__",
     "base64",
     "collections.abc",
     "cryptography.exceptions",
+    "cryptography.hazmat.primitives.ciphers",
     "cryptography.hazmat.primitives.ciphers.aead",
+    "cryptography.hazmat.primitives.ciphers.algorithms",
+    "cryptography.hazmat.primitives.ciphers.modes",
     "cryptography.hazmat.primitives.kdf.argon2",
     "hashlib",
     "os",
