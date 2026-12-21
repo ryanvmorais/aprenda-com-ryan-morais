@@ -17,5 +17,10 @@ if %errorlevel% neq 0 (
 )
 
 echo [OK] uv detectado. Iniciando o cofre...
-uv run main.py
-pause
+REM Programa, pause e exit num bloco: o cmd le o bloco inteiro de uma vez,
+REM e o Ctrl+C nao o faz perguntar se encerra o arquivo em lotes.
+(
+    uv run main.py
+    pause
+    exit
+)
