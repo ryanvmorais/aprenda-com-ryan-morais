@@ -25,5 +25,10 @@ if %errorlevel% neq 0 (
 )
 
 echo [OK] Python detectado (sem uv). Iniciando o gerador...
-python main.py
-pause
+REM Programa, pause e exit num bloco: o cmd le o bloco inteiro de uma vez,
+REM e o Ctrl+C nao o faz perguntar se encerra o arquivo em lotes.
+(
+    python main.py
+    pause
+    exit
+)
