@@ -127,11 +127,12 @@ PR: 3 de 4 (#118).
       `Lua-cheia-97` e as outras contas iguais), do AES-GCM (abre o intacto, que é o controle;
       recusa o adulterado com a chave certa), de `descrever_adulteracao` e da opção 5 em `main()`,
       e a largura de 54 colunas de todos os quadros. — RF-01, RF-03, RF-08, RNF-03
-- [ ] Conferência manual: uma sessão no terminal que passa pelos cinco níveis, com uma opção
+- [x] Conferência manual: uma sessão no terminal que passa pelos cinco níveis, com uma opção
       inválida no meio, e sai; o contador do nível 4 andando; o Ctrl+C no menu e no meio do ataque
       ao Argon2id; a limpeza de tela a cada volta; a saída redirecionada para arquivo sem
       `UnicodeEncodeError`; e o `git status` limpo depois da sessão, sem arquivo criado. — RF-01 a
-      RF-09, RNF-02, RNF-04, RNF-05, RNF-07
+      RF-09, RNF-02, RNF-04, RNF-05, RNF-07 — a sessão inteira com a saída redirecionada; o
+      contador, o Ctrl+C e a limpeza de tela no Windows Terminal, pelo `iniciar_cofre.bat`.
 - [x] Portão de qualidade. — ruff check, ruff format --check e mypy verdes; 110 passed.
 
 ## Etapa 5 — Documentação do projeto
