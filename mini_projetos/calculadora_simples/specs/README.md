@@ -37,7 +37,7 @@ exceção — usada só para documentar retroativamente um projeto já finalizad
 
 | Spec | Escopo | Status |
 |---|---|---|
-| [001-calculadora-simples](001-calculadora-simples/requirements.md) | Calculadora de terminal — menu de operações, cálculo, tratamento de erros | concluído |
+| [001-calculadora-simples](001-calculadora-simples/requirements.md) | Calculadora de terminal — menu de operações, cálculo, tratamento de erros; adendo: saída com Ctrl+C e fim da entrada | concluído |
 
 ## Notas de manutenção
 

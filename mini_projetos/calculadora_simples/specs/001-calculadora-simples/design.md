@@ -176,3 +176,37 @@ Testes de unidade puros com `pytest`:
   que devolve as respostas simuladas na ordem em que o loop as consome;
   saída verificada via `capsys`. `sys.stdout.reconfigure` não precisa de mock
   — o guard de tipo do ADR-2 já o torna inofensivo sob `capsys`.
+
+## Adendo (2026-12-21): saída com Ctrl+C e fim da entrada
+
+> Status do adendo: concluído (2026-12-21). O texto acima fica como está.
+
+### Visão geral da abordagem do adendo
+
+Um `try` em volta do `while True` de `calculadora()` captura `KeyboardInterrupt` e `EOFError`
+e imprime a despedida. O `try` de dentro, que trata `ZeroDivisionError` e `ValueError`, fica
+como está.
+
+### Componentes do adendo
+
+- **`calculadora()`:** o loop passa para dentro do `try` de fora (ADR-6). A recodificação do
+  `sys.stdout` (ADR-2) fica antes dele, para a despedida sair em UTF-8 também na interrupção.
+
+### ADR-6 — Um só `try` em volta do loop para Ctrl+C e fim da entrada
+
+**Decisão.** Um `except (KeyboardInterrupt, EOFError)` em volta do `while True` imprime a
+despedida e encerra a função.
+
+**Alternativas.** (a) tratar a interrupção em cada um dos sete `input()` do loop; (b) uma
+função de leitura que trate a interrupção e devolva um sinal de saída.
+
+**Porquê.** Um só lugar trata a saída, qualquer que seja o pedido interrompido, e um pedido
+novo no loop já nasce coberto. É o mesmo desenho dos outros mini-projetos do repositório.
+
+**Trade-off.** O loop ganha um nível de indentação.
+
+### Estratégia de testes do adendo
+
+O `builtins.input` falso devolve as respostas que levam o loop até o pedido do caso, guarda
+cada pedido recebido e, sem mais respostas, lança a exceção do caso. O teste confere o último
+pedido, o número de pedidos e o fim da saída capturada pelo `capsys`.
