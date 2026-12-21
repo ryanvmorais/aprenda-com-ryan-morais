@@ -1,6 +1,6 @@
 ---
 feature: Cofre de senhas via terminal, em quatro níveis, cada um atacado e corrigido pelo seguinte
-status: em andamento
+status: concluído
 date: 2026-12-21
 related:
   - 001-cofre-de-senhas/requirements.md
@@ -138,13 +138,13 @@ PR: 3 de 4 (#118).
 ## Etapa 5 — Documentação do projeto
 
 Bloqueada por: Etapa 4.
-PR: 4 de 4, junto com a Etapa 6.
+PR: 4 de 4, junto com a Etapa 6 (#122).
 
-- [ ] `tests/test_readme_en.py`: cópia do arquivo da `cifra_de_cesar`. — RNF-11
-- [ ] `assets/cofre-de-senhas-python-terminal-sessao.svg`: animação de uma sessão real do
+- [x] `tests/test_readme_en.py`: cópia do arquivo da `cifra_de_cesar`. — RNF-11
+- [x] `assets/cofre-de-senhas-python-terminal-sessao.svg`: animação de uma sessão real do
       `main.py`, com as entradas de um roteiro, no visual das outras animações e na largura de 54
       colunas; quem pede movimento reduzido vê a última tela parada. — RNF-11
-- [ ] `README.md`: mesmas seções e na mesma ordem do `README.md` da `cifra_de_cesar`, abrindo com a
+- [x] `README.md`: mesmas seções e na mesma ordem do `README.md` da `cifra_de_cesar`, abrindo com a
       animação e os badges e com o aviso de que o programa não é um gerenciador de senhas; o "Guia
       de Implementação" mostra, nível a nível, a peça que cada um troca no código, a diferença
       entre codificar e cifrar, o sal e o IV, o custo de um palpite no PBKDF2 e no Argon2id, a lista
@@ -154,26 +154,26 @@ PR: 4 de 4, junto com a Etapa 6.
       "Atividades para praticar" e "Continue praticando"; a linha "Contribua com código" aponta
       para o `CONTRIBUTING.md` da raiz e traz as regras próprias do projeto. — RF-01 a RF-09,
       RNF-01, RNF-02, RNF-07, RNF-08, RNF-10, RNF-11
-- [ ] `README.en.md`: versão em inglês, com as mesmas seções e na mesma ordem. — RNF-11
-- [ ] `CLAUDE.md`: mesma estrutura do `CLAUDE.md` da `cifra_de_cesar`, com a dependência de
+- [x] `README.en.md`: versão em inglês, com as mesmas seções e na mesma ordem. — RNF-11
+- [x] `CLAUDE.md`: mesma estrutura do `CLAUDE.md` da `cifra_de_cesar`, com a dependência de
       execução na gestão de dependências e os cuidados dos parâmetros do RNF-08 (o teste confere as
       constantes), da ordem da lista e do palpite 237 (ADR-5), dos dados inventados no domínio
       `example.com`, da largura de 54 colunas e da lista de `import` que o teste do RNF-07
       confere. — RNF-07, RNF-08, RNF-10, RNF-11, ADR-5
-- [ ] `docs/stack.md`: mapa da stack (Python, uv, cryptography, ruff, mypy, pytest), no formato dos
+- [x] `docs/stack.md`: mapa da stack (Python, uv, cryptography, ruff, mypy, pytest), no formato dos
       outros mini-projetos. — RNF-11
-- [ ] `LICENSE`: a licença MIT da `cifra_de_cesar`. — RNF-11
-- [ ] Portão de qualidade. —
+- [x] `LICENSE`: a licença MIT da `cifra_de_cesar`. — RNF-11
+- [x] Portão de qualidade. —
 
 ## Etapa 6 — Integração na pasta `mini_projetos/` e fechamento da spec
 
 Bloqueada por: Etapa 5.
-PR: 4 de 4, junto com a Etapa 5.
+PR: 4 de 4, junto com a Etapa 5 (#122).
 
-- [ ] `../README.md` e `../README.en.md`: uma linha na tabela de projetos, com o que se pratica
+- [x] `../README.md` e `../README.en.md`: uma linha na tabela de projetos, com o que se pratica
       (codificar e cifrar, derivação de chave, ataque de dicionário, AES-GCM com o
       `cryptography`). — RNF-11
-- [ ] `specs/001-cofre-de-senhas/`: `Desvios` e `Notas de implementação` no `design.md`, se houver
+- [x] `specs/001-cofre-de-senhas/`: `Desvios` e `Notas de implementação` no `design.md`, se houver
       o que registrar; `status: concluído` nos três arquivos e na linha do índice do
       `specs/README.md`. — RNF-11
-- [ ] Portão de qualidade. —
+- [x] Portão de qualidade. —

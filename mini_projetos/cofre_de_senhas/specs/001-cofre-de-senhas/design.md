@@ -1,6 +1,6 @@
 ---
 feature: Cofre de senhas via terminal, em quatro níveis, cada um atacado e corrigido pelo seguinte
-status: em andamento
+status: concluído
 date: 2026-12-21
 related:
   - 001-cofre-de-senhas/requirements.md
@@ -667,6 +667,15 @@ programa, do contador e do quadro inteiro (54 colunas, com os emojis contando du
    pontos de encaixe. O primeiro conta as derivações e confere a média, que o quadro do nível 4
    só mostra arredondada; o segundo confere o `\r` do contador, que em `main()` sai misturado à
    tela.
+3. **RF-08:** `descrever_adulteracao` tem uma linha para o arquivo intacto que as cifras não
+   abriram (`❌ Arquivo intacto: as cifras não o abriram.`) e outra para o AES-GCM que abre o
+   arquivo trocado (`🚨 O AES-GCM também abriu o arquivo trocado.`). O programa nunca as mostra,
+   mas a função recebe o resultado das cifras como parâmetro, e o texto não fica sem resposta
+   para ele, como no desvio 1.
+4. **RNF-11:** o que a criptografia não resolve fica num bloco em destaque no fim do "Guia de
+   Implementação" do README, com título próprio em negrito, e não num título `###` à parte: o
+   README mantém os mesmos títulos, na mesma ordem, do README da `cifra_de_cesar`, que a Etapa 5
+   também pede.
 
 ## Notas de implementação
 
@@ -681,3 +690,7 @@ programa, do contador e do quadro inteiro (54 colunas, com os emojis contando du
   mudados vistos falhando ao menos uma vez. A sabotagem do `except (KeyboardInterrupt,
   EOFError)` não deixa um teste vermelho: o `KeyboardInterrupt` sobe até o pytest e interrompe a
   suíte, o que também prova que o Ctrl+C no meio do ataque depende dessa linha.
+- **Animação do README:** a sessão passa pelas cinco opções dos níveis, na ordem do menu, e sai,
+  num ciclo de 17,2 s e 54 colunas; a tela parada, para quem pede movimento reduzido, é a da
+  adulteração. Os tempos mostrados são os da gravação (o Argon2id abriu o cofre da Dora em 7,3 s,
+  com 29,1 ms por palpite), e o README os cita como medidos ali, porque mudam com a máquina.
