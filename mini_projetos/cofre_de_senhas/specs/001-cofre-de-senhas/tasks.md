@@ -138,7 +138,7 @@ PR: 3 de 4 (#118).
 ## Etapa 5 — Documentação do projeto
 
 Bloqueada por: Etapa 4.
-PR: 4 de 4, junto com a Etapa 6.
+PR: 4 de 4, junto com a Etapa 6 (#122).
 
 - [x] `tests/test_readme_en.py`: cópia do arquivo da `cifra_de_cesar`. — RNF-11
 - [x] `assets/cofre-de-senhas-python-terminal-sessao.svg`: animação de uma sessão real do
@@ -168,7 +168,7 @@ PR: 4 de 4, junto com a Etapa 6.
 ## Etapa 6 — Integração na pasta `mini_projetos/` e fechamento da spec
 
 Bloqueada por: Etapa 5.
-PR: 4 de 4, junto com a Etapa 5.
+PR: 4 de 4, junto com a Etapa 5 (#122).
 
 - [x] `../README.md` e `../README.en.md`: uma linha na tabela de projetos, com o que se pratica
       (codificar e cifrar, derivação de chave, ataque de dicionário, AES-GCM com o
